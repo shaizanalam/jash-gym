@@ -3,6 +3,7 @@
 import * as React from "react"
 import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
+import { motion } from "motion/react"
 import { useAppSession } from "@/components/providers"
 import { isLocalAppMode } from "@/lib/app-env"
 import {
@@ -20,57 +21,90 @@ import {
 import { cn } from "@/lib/utils"
 import { NutriMentorLogo } from "@/components/ui/logo"
 
-const NAV_ITEMS = [
+const NAV_ITEMS: {
+  href: string
+  label: string
+  icon: React.ComponentType<{ className?: string }>
+  imgSrc?: string
+}[] = [
   { href: "/", label: "Home", icon: LayoutDashboard },
-  { href: "/journal", label: "Food Journal", icon: List },
-  { href: "/scanner", label: "Scan Food", icon: Camera },
-  { href: "/planner", label: "Meal Planner", icon: UtensilsCrossed },
-  { href: "/analytics", label: "Insights", icon: BarChart3 },
-  { href: "/profile", label: "Goals & Profile", icon: User },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/journal", label: "Food Journal", icon: List, imgSrc: "/icons/nav/journal.png" },
+  { href: "/scanner", label: "Scan Food", icon: Camera, imgSrc: "/icons/nav/scan.png" },
+  { href: "/planner", label: "Meal Planner", icon: UtensilsCrossed, imgSrc: "/icons/nav/planner.png" },
+  { href: "/analytics", label: "Insights", icon: BarChart3, imgSrc: "/icons/nav/insights.png" },
+  { href: "/profile", label: "Goals & Profile", icon: User, imgSrc: "/icons/nav/profile.png" },
+  { href: "/settings", label: "Settings", icon: Settings, imgSrc: "/icons/nav/settings.png" },
 ]
 
-const BOTTOM_NAV_ITEMS = [
+const BOTTOM_NAV_ITEMS: {
+  href: string
+  label: string
+  icon: React.ComponentType<{ className?: string }>
+  imgSrc?: string
+  isPrimary?: boolean
+}[] = [
   { href: "/", label: "Home", icon: LayoutDashboard },
-  { href: "/journal", label: "Journal", icon: List },
-  { href: "/scanner", label: "Scan", icon: Camera, isPrimary: true },
-  { href: "/planner", label: "Planner", icon: UtensilsCrossed },
-  { href: "/analytics", label: "Insights", icon: BarChart3 },
+  { href: "/journal", label: "Journal", icon: List, imgSrc: "/icons/nav/journal.png" },
+  { href: "/scanner", label: "Scan", icon: Camera, imgSrc: "/icons/nav/scan.png", isPrimary: true },
+  { href: "/planner", label: "Planner", icon: UtensilsCrossed, imgSrc: "/icons/nav/planner.png" },
+  { href: "/analytics", label: "Insights", icon: BarChart3, imgSrc: "/icons/nav/insights.png" },
 ]
 
 export function Navigation() {
   const pathname = usePathname()
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-[calc(0.65rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-none flex justify-center">
-      <nav className="pointer-events-auto w-full max-w-sm liquid-glass rounded-[28px] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] border border-[#4A5C6A]/35 flex items-center justify-around">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-[calc(0.75rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-none flex justify-center">
+      <nav className="pointer-events-auto w-full max-w-[360px] bg-[#0B0B0F] text-white rounded-[26px] px-2 py-2 shadow-[0_14px_34px_-6px_rgba(11,11,15,0.45)] flex items-center justify-around">
         {BOTTOM_NAV_ITEMS.map((item) => {
           const Icon = item.icon
           const isActive = pathname === item.href
+          const isPrimary = item.isPrimary
 
           return (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all duration-200 min-h-[44px] min-w-[50px] touch-manipulation",
-                isActive
-                  ? "bg-[#253745]/75 text-[#CCD0CF] font-semibold border border-[#4A5C6A]/40 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
-                  : "text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#182C3D]/40"
+                "relative flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-colors duration-150 min-h-[44px] min-w-[52px] touch-manipulation active:scale-90",
+                isPrimary && !isActive && "bg-grad-orange text-white animate-ring-pulse",
+                isActive && isPrimary && "text-white",
+                isActive && !isPrimary && "text-white font-semibold",
+                !isActive && !isPrimary && "text-white/55 hover:text-white"
               )}
             >
-              <Icon
-                className={cn(
-                  "h-4 w-4 transition-transform duration-150",
-                  isActive ? "text-[#CCD0CF] scale-105" : "text-[#9BA8AB]"
-                )}
-              />
-              <span className="text-[10px] mt-0.5 tracking-tight font-medium">
+              {isActive && (
+                <motion.span
+                  layoutId="mobileNavActivePill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className={cn(
+                    "absolute inset-0 rounded-2xl -z-10",
+                    isPrimary
+                      ? "bg-grad-blue shadow-[0_4px_14px_rgba(29,99,237,0.45)]"
+                      : "bg-white/15"
+                  )}
+                />
+              )}
+              {item.imgSrc ? (
+                <img
+                  src={item.imgSrc}
+                  alt=""
+                  className={cn(
+                    "h-5 w-5 object-contain transition-transform duration-150",
+                    isActive ? "scale-110" : ""
+                  )}
+                />
+              ) : (
+                <Icon
+                  className={cn(
+                    "h-[18px] w-[18px] transition-transform duration-150",
+                    isActive ? "scale-105 text-white" : ""
+                  )}
+                />
+              )}
+              <span className="text-[10px] mt-0.5 tracking-tight font-semibold">
                 {item.label}
               </span>
-              {isActive && (
-                <span className="absolute -bottom-0.5 w-3.5 h-[2px] rounded-full bg-[#CCD0CF]" />
-              )}
             </Link>
           )
         })}
@@ -95,12 +129,12 @@ export function DesktopNav() {
   return (
     <aside
       className={cn(
-        "hidden lg:flex flex-col border-r border-[#253745]/40 bg-[#09131a] h-screen sticky top-0 shrink-0 transition-all duration-200",
+        "hidden lg:flex flex-col border-r border-black/[0.06] bg-white h-screen sticky top-0 shrink-0 transition-all duration-200",
         collapsed ? "w-18" : "w-60"
       )}
     >
       {/* Brand Header */}
-      <div className="flex h-15 items-center justify-between px-4 border-b border-[#253745]/40">
+      <div className="flex h-15 items-center justify-between px-4 border-b border-black/[0.06]">
         <NutriMentorLogo
           size="sm"
           iconOnly={collapsed}
@@ -109,7 +143,7 @@ export function DesktopNav() {
         />
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="p-1 rounded-md text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D] transition-colors shrink-0 ml-1"
+          className="p-1.5 rounded-full text-[#71717A] hover:text-[#111111] hover:bg-[#F5F6FA] transition-colors shrink-0 ml-1"
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -117,9 +151,9 @@ export function DesktopNav() {
       </div>
 
       {/* Nav List */}
-      <nav className="flex-1 px-2.5 py-4 space-y-1 overflow-y-auto ios-scroll">
+      <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto ios-scroll">
         {!collapsed && (
-          <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-wider text-[#9BA8AB]/70">
+          <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-[#71717A]">
             Menu
           </div>
         )}
@@ -132,14 +166,22 @@ export function DesktopNav() {
               href={item.href}
               title={collapsed ? item.label : undefined}
               className={cn(
-                "flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors duration-150",
-                collapsed && "justify-center px-0 h-10 w-10 mx-auto",
+                "group flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-150",
+                collapsed && "justify-center px-0 h-11 w-11 mx-auto",
                 isActive
-                  ? "bg-[#182C3D] text-[#CCD0CF] border border-[#253745]/70 font-semibold"
-                  : "text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D]/60"
+                  ? "bg-[#0B0B0F] text-white shadow-sm"
+                  : "text-[#71717A] hover:text-[#111111] hover:bg-[#F5F6FA]"
               )}
             >
-              <Icon className={cn("h-4 w-4 shrink-0", isActive ? "text-[#CCD0CF]" : "text-[#9BA8AB]")} />
+              {item.imgSrc ? (
+                <img
+                  src={item.imgSrc}
+                  alt=""
+                  className="h-6 w-6 shrink-0 object-contain transition-transform duration-200 group-hover:scale-110"
+                />
+              ) : (
+                <Icon className={cn("h-5 w-5 shrink-0", isActive ? "text-white" : "text-[#71717A]")} />
+              )}
               {!collapsed && <span>{item.label}</span>}
             </Link>
           )
@@ -147,23 +189,23 @@ export function DesktopNav() {
       </nav>
 
       {/* Profile Section */}
-      <div className="p-3 border-t border-[#253745]/40 bg-[#06141B]/70">
+      <div className="p-3 border-t border-black/[0.06] bg-[#F5F6FA]/70">
         <Link
           href="/profile"
           className={cn(
-            "flex items-center gap-2.5 rounded-xl hover:bg-[#11212D]/70 transition-colors",
-            collapsed ? "justify-center p-1" : "px-2 py-1"
+            "flex items-center gap-2.5 rounded-2xl hover:bg-white transition-colors",
+            collapsed ? "justify-center p-1" : "px-2.5 py-1.5"
           )}
         >
-          <div className="h-8 w-8 rounded-full bg-[#182C3D] border border-[#253745] text-[#CCD0CF] flex items-center justify-center font-semibold text-xs shrink-0">
+          <div className="h-8 w-8 rounded-full bg-grad-orange text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
             {(session?.user?.name || "U").charAt(0).toUpperCase()}
           </div>
           {!collapsed && (
             <div className="flex flex-col min-w-0 flex-1">
-              <span className="text-xs font-medium text-[#CCD0CF] truncate">
+              <span className="text-xs font-bold text-[#111111] truncate">
                 {session?.user?.name || "User"}
               </span>
-              <span className="text-[10px] text-[#9BA8AB] truncate">
+              <span className="text-[10px] text-[#71717A] truncate">
                 {session?.user?.email}
               </span>
             </div>
@@ -172,7 +214,7 @@ export function DesktopNav() {
         {!collapsed ? (
           <button
             onClick={handleLogout}
-            className="mt-2.5 flex w-full items-center justify-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-colors"
+            className="mt-2.5 flex w-full items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-500/10 transition-colors"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign out
@@ -181,7 +223,7 @@ export function DesktopNav() {
           <button
             onClick={handleLogout}
             title="Sign out"
-            className="mt-2.5 flex items-center justify-center h-8 w-8 mx-auto rounded-lg text-rose-400 hover:bg-rose-500/10 transition-colors"
+            className="mt-2.5 flex items-center justify-center h-8 w-8 mx-auto rounded-xl text-rose-600 hover:bg-rose-500/10 transition-colors"
           >
             <LogOut className="h-3.5 w-3.5" />
           </button>

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -150,20 +150,20 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
 
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-2xl mx-auto space-y-6 w-full">
-      <div className="pb-1 border-b border-[#253745]/40">
-        <h1 className="text-xl sm:text-2xl font-bold text-[#CCD0CF] tracking-tight">
+      <div className="pb-1 border-b border-black/[0.06]">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
           Settings &amp; Privacy
         </h1>
-        <p className="text-xs text-[#9BA8AB] mt-0.5">
+        <p className="text-xs text-[#71717A] mt-0.5">
           Account credentials, data isolation, and stored meal photos.
         </p>
       </div>
 
-      <Card className="p-4 sm:p-5 bg-[#0f1b24] border border-[#253745]/60">
-        <div className="flex items-center justify-between pb-3 border-b border-[#253745]/40">
+      <Card className="p-4 sm:p-5 bg-white border border-black/[0.06]">
+        <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
           <div className="flex items-center gap-2">
-            <Mail className="h-4 w-4 text-[#9BA8AB]" />
-            <h3 className="text-sm font-semibold text-[#CCD0CF]">Account Details</h3>
+            <Mail className="h-4 w-4 text-[#71717A]" />
+            <h3 className="text-sm font-semibold text-[#111111]">Account Details</h3>
           </div>
           <Badge variant="outline" className="text-[10px]">
             Verified
@@ -173,14 +173,14 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
         <div className="pt-3 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="h-10 w-10 rounded-full bg-[#182C3D] border border-[#253745] flex items-center justify-center text-[#CCD0CF] font-bold text-sm shrink-0">
+              <div className="h-10 w-10 rounded-full bg-[#F0F2F7] border border-black/[0.06] flex items-center justify-center text-[#111111] font-bold text-sm shrink-0">
                 {displayName.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#CCD0CF] truncate">
+                <p className="text-sm font-semibold text-[#111111] truncate">
                   {displayName}
                 </p>
-                <p className="text-xs text-[#9BA8AB] truncate">
+                <p className="text-xs text-[#71717A] truncate">
                   {displayEmail}
                 </p>
               </div>
@@ -193,8 +193,8 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
             </Button>
           </div>
 
-          <div className="pt-3 border-t border-[#253745]/30 flex items-start gap-2 text-xs text-[#9BA8AB]">
-            <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="pt-3 border-t border-black/[0.06] flex items-start gap-2 text-xs text-[#71717A]">
+            <ShieldCheck className="h-4 w-4 text-[#4A8B0C] shrink-0 mt-0.5" />
             <span>
               All your meal logs, nutritional parameters, and profile details are encrypted and strictly isolated to your account.
             </span>
@@ -203,25 +203,25 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
       </Card>
 
       {localMode && (
-        <Card className="p-4 sm:p-5 bg-[#0f1b24] border border-[#253745]/60 space-y-3">
-          <div className="flex items-center justify-between pb-3 border-b border-[#253745]/40">
+        <Card className="p-4 sm:p-5 bg-white border border-black/[0.06] space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
             <div className="flex items-center gap-2">
-              <Smartphone className="h-4 w-4 text-emerald-400" />
-              <h3 className="text-sm font-semibold text-[#CCD0CF]">Device &amp; AI Status</h3>
+              <Smartphone className="h-4 w-4 text-[#4A8B0C]" />
+              <h3 className="text-sm font-semibold text-[#111111]">Device &amp; AI Status</h3>
             </div>
             <Badge variant="success" className="text-[10px]">
               Ready
             </Badge>
           </div>
 
-          <p className="text-xs text-[#9BA8AB] leading-relaxed">
+          <p className="text-xs text-[#71717A] leading-relaxed">
             Your meals, daily goals, and food library are stored privately on this phone so tracking works fast even offline.
           </p>
 
           <button
             type="button"
             onClick={() => setShowAdvancedAi((prev) => !prev)}
-            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#09131a] border border-[#253745]/60 text-xs font-medium text-[#9BA8AB] hover:text-[#CCD0CF] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-black/[0.06] text-xs font-medium text-[#71717A] hover:text-[#111111] transition-colors cursor-pointer"
           >
             <span>Advanced AI &amp; Offline Model Settings</span>
             {showAdvancedAi ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -229,10 +229,10 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
 
           {showAdvancedAi && (
             <div className="space-y-4 pt-2">
-              <form onSubmit={handleSaveGeminiKey} className="space-y-2.5 pt-2 border-t border-[#253745]/30">
+              <form onSubmit={handleSaveGeminiKey} className="space-y-2.5 pt-2 border-t border-black/[0.06]">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="text-xs font-medium text-[#CCD0CF] flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                  <label className="text-xs font-medium text-[#111111] flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-[#FF6B2C]" />
                     Gemini API Key (for Camera Photo AI)
                   </label>
                   {hasBundledGeminiApiKey() && !geminiKey.trim() && (
@@ -256,7 +256,7 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
                   <Button type="submit" variant="secondary" size="sm" className="rounded-xl shrink-0">
                     {savedKeyNotice ? (
                       <>
-                        <Check className="h-3.5 w-3.5 mr-1 text-emerald-400" /> Saved
+                        <Check className="h-3.5 w-3.5 mr-1 text-[#4A8B0C]" /> Saved
                       </>
                     ) : (
                       "Save Key"
@@ -266,11 +266,11 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
               </form>
 
               {/* Tier 2 On-Device MediaPipe / TFLite Model Manager */}
-              <div className="space-y-3 pt-3 border-t border-[#253745]/30">
+              <div className="space-y-3 pt-3 border-t border-black/[0.06]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <Cpu className="h-3.5 w-3.5 text-cyan-400" />
-                    <span className="text-xs font-semibold text-[#CCD0CF]">
+                    <Cpu className="h-3.5 w-3.5 text-[#1D63ED]" />
+                    <span className="text-xs font-semibold text-[#111111]">
                       Offline AI Models (Optional)
                     </span>
                   </div>
@@ -285,19 +285,19 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
                   )}
                 </div>
 
-                <p className="text-[11px] text-[#9BA8AB] leading-relaxed">
+                <p className="text-[11px] text-[#71717A] leading-relaxed">
                   Download optional on-device models over Wi-Fi for offline food recognition without internet.
                 </p>
 
                 {modelNotice && (
-                  <div className="p-2.5 rounded-xl bg-[#06141B]/70 border border-[#253745] text-[11px] text-[#CCD0CF]">
+                  <div className="p-2.5 rounded-xl bg-[#F5F6FA] border border-black/[0.06] text-[11px] text-[#111111]">
                     {modelNotice}
                   </div>
                 )}
 
-                <div className="space-y-2 p-3 rounded-xl bg-[#06141B]/40 border border-[#253745]/40">
+                <div className="space-y-2 p-3 rounded-xl bg-[#F5F6FA] border border-black/[0.06]">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#CCD0CF]">
+                    <span className="text-xs font-medium text-[#111111]">
                       1. Food Vision Classifier (.tflite, ~10 MB)
                     </span>
                     <Badge variant={capabilities?.visionModelReady ? "success" : "outline"} className="text-[10px]">
@@ -338,9 +338,9 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
                   </div>
                 </div>
 
-                <div className="space-y-2 p-3 rounded-xl bg-[#06141B]/40 border border-[#253745]/40">
+                <div className="space-y-2 p-3 rounded-xl bg-[#F5F6FA] border border-black/[0.06]">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#CCD0CF]">
+                    <span className="text-xs font-medium text-[#111111]">
                       2. On-Device Meal Parser (.task, ~550 MB)
                     </span>
                     <Badge variant={capabilities?.llmModelReady ? "success" : "outline"} className="text-[10px]">
@@ -386,11 +386,11 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
         </Card>
       )}
 
-      <Card className="p-4 sm:p-5 bg-[#0f1b24] border border-[#253745]/60">
-        <div className="flex items-center justify-between pb-3 border-b border-[#253745]/40">
+      <Card className="p-4 sm:p-5 bg-white border border-black/[0.06]">
+        <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
           <div className="flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-[#9BA8AB]" />
-            <h3 className="text-sm font-semibold text-[#CCD0CF]">
+            <ImageIcon className="h-4 w-4 text-[#71717A]" />
+            <h3 className="text-sm font-semibold text-[#111111]">
               Stored Meal Photos ({images.length})
             </h3>
           </div>
@@ -400,12 +400,12 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
         </div>
 
         <div className="pt-3 space-y-3">
-          <p className="text-xs text-[#9BA8AB] leading-relaxed">
+          <p className="text-xs text-[#71717A] leading-relaxed">
             Images uploaded during food scanning. Images analyzed ephemerally are never shared with external parties.
           </p>
 
           {images.length === 0 ? (
-            <div className="py-6 text-center text-xs text-[#9BA8AB] rounded-xl border border-dashed border-[#253745]/50 bg-[#06141B]/30">
+            <div className="py-6 text-center text-xs text-[#71717A] rounded-xl border border-dashed border-black/[0.06] bg-[#F5F6FA]">
               <ImageIcon className="h-5 w-5 mx-auto mb-1.5 opacity-40" />
               No photos currently retained in your storage.
             </div>
@@ -414,19 +414,19 @@ export function SettingsView({ initialData }: { initialData?: SettingsInitialDat
               {images.map((img) => (
                 <div
                   key={img.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl border border-[#253745]/40 bg-[#06141B]/40"
+                  className="flex items-center justify-between p-2.5 rounded-xl border border-black/[0.06] bg-[#F5F6FA]"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={img.storageUrl}
                       alt="Uploaded meal"
-                      className="h-10 w-10 rounded-lg object-cover border border-[#253745] shrink-0"
+                      className="h-10 w-10 rounded-lg object-cover border border-black/[0.06] shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-[#CCD0CF] truncate max-w-[200px]">
+                      <p className="text-xs font-medium text-[#111111] truncate max-w-[200px]">
                         {img.storageKey}
                       </p>
-                      <p className="text-[10px] text-[#9BA8AB]">
+                      <p className="text-[10px] text-[#71717A]">
                         {img.fileSizeKb} KB
                       </p>
                     </div>

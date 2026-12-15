@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -115,13 +115,13 @@ function ResultsContent() {
   if (saved) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center p-8 text-center max-w-md mx-auto space-y-4">
-        <div className="h-14 w-14 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+        <div className="h-14 w-14 rounded-full bg-emerald-500/15 text-[#4A8B0C] border border-emerald-500/30 flex items-center justify-center">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h2 className="text-xl font-bold text-[#CCD0CF]">
+        <h2 className="text-xl font-bold text-[#111111]">
           Meal Added to Journal
         </h2>
-        <p className="text-xs text-[#9BA8AB] leading-relaxed">
+        <p className="text-xs text-[#71717A] leading-relaxed">
           Your meal items and nutritional breakdown have been saved to your food journal.
         </p>
         <div className="flex items-center gap-2.5 pt-2">
@@ -138,24 +138,24 @@ function ResultsContent() {
 
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-5 w-full">
-      <div className="flex items-center justify-between pb-2 border-b border-[#253745]/40">
+      <div className="flex items-center justify-between pb-2 border-b border-black/[0.06]">
         <button
           onClick={() => router.push("/scanner")}
-          className="flex items-center gap-1.5 text-xs text-[#9BA8AB] hover:text-[#CCD0CF] transition-colors"
+          className="flex items-center gap-1.5 text-xs text-[#71717A] hover:text-[#111111] transition-colors"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Scanner
         </button>
-        <h1 className="text-base sm:text-lg font-bold text-[#CCD0CF]">
+        <h1 className="text-base sm:text-lg font-bold text-[#111111]">
           Confirm Meal Details
         </h1>
       </div>
 
-      <Card className="p-4 sm:p-5 bg-[#0f1b24] border border-[#253745]/60 space-y-4">
+      <Card className="p-4 sm:p-5 bg-white border border-black/[0.06] space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-[#CCD0CF]">
+          <h3 className="text-sm font-semibold text-[#111111]">
             Review & Adjust Before Saving
           </h3>
-          <p className="text-xs text-[#9BA8AB] mt-0.5">
+          <p className="text-xs text-[#71717A] mt-0.5">
             Adjust portion sizes or food names. Nothing is committed to your log until you confirm.
           </p>
         </div>
@@ -164,14 +164,14 @@ function ResultsContent() {
           {items.map((item, idx) => (
             <div
               key={idx}
-              className="rounded-xl border border-[#253745]/50 bg-[#06141B]/50 p-3 sm:p-4 space-y-3"
+              className="rounded-xl border border-black/[0.06] bg-[#F5F6FA] p-3 sm:p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-1">
                   <Input
                     value={item.foodName}
                     onChange={(e) => updateItem(idx, "foodName", e.target.value)}
-                    className="font-medium text-xs sm:text-sm text-[#CCD0CF]"
+                    className="font-medium text-xs sm:text-sm text-[#111111]"
                     placeholder="Food item name"
                   />
                   {item.confidence && (
@@ -182,7 +182,7 @@ function ResultsContent() {
                 </div>
                 <button
                   onClick={() => setItems((prev) => prev.filter((_, i) => i !== idx))}
-                  className="p-1.5 text-[#9BA8AB] hover:text-rose-400 transition-colors"
+                  className="p-1.5 text-[#71717A] hover:text-rose-600 transition-colors"
                   title="Remove item"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -191,7 +191,7 @@ function ResultsContent() {
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
                 <div>
-                  <span className="text-[10px] text-[#9BA8AB] block mb-1">Portion (g)</span>
+                  <span className="text-[10px] text-[#71717A] block mb-1">Portion (g)</span>
                   <Input
                     type="number"
                     value={item.estimatedPortionG || ""}
@@ -200,7 +200,7 @@ function ResultsContent() {
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] text-amber-400 block mb-1">Calories (kcal)</span>
+                  <span className="text-[10px] text-[#FF6B2C] block mb-1">Calories (kcal)</span>
                   <Input
                     type="number"
                     value={item.calories || ""}
@@ -209,7 +209,7 @@ function ResultsContent() {
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] text-emerald-400 block mb-1">Protein (g)</span>
+                  <span className="text-[10px] text-[#4A8B0C] block mb-1">Protein (g)</span>
                   <Input
                     type="number"
                     step="0.1"
@@ -219,7 +219,7 @@ function ResultsContent() {
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] text-cyan-400 block mb-1">Carbs (g)</span>
+                  <span className="text-[10px] text-[#1D63ED] block mb-1">Carbs (g)</span>
                   <Input
                     type="number"
                     step="0.1"
@@ -229,7 +229,7 @@ function ResultsContent() {
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] text-amber-400 block mb-1">Fat (g)</span>
+                  <span className="text-[10px] text-[#FF6B2C] block mb-1">Fat (g)</span>
                   <Input
                     type="number"
                     step="0.1"
@@ -253,13 +253,13 @@ function ResultsContent() {
         </div>
 
         {/* Meal Category & Notes */}
-        <div className="pt-3 border-t border-[#253745]/40 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="pt-3 border-t border-black/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-medium text-[#9BA8AB] block mb-1">Meal Category</label>
+            <label className="text-xs font-medium text-[#71717A] block mb-1">Meal Category</label>
             <select
               value={mealCategory}
               onChange={(e) => setMealCategory(e.target.value)}
-              className="w-full h-10 rounded-xl bg-[#081219] px-3 text-xs text-[#CCD0CF] border border-[#253745]/60 focus:outline-none"
+              className="w-full h-10 rounded-xl bg-[#F5F6FA] px-3 text-xs text-[#111111] border border-black/[0.06] focus:outline-none"
             >
               {MEAL_CATEGORIES.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -269,7 +269,7 @@ function ResultsContent() {
             </select>
           </div>
           <div>
-            <label className="text-xs font-medium text-[#9BA8AB] block mb-1">Notes (optional)</label>
+            <label className="text-xs font-medium text-[#71717A] block mb-1">Notes (optional)</label>
             <Input
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -280,27 +280,27 @@ function ResultsContent() {
         </div>
 
         {/* Nutrition Roll-Up Card */}
-        <div className="p-3.5 rounded-xl bg-[#09131a] border border-[#253745]/60">
+        <div className="p-3.5 rounded-xl bg-white border border-black/[0.06]">
           <div className="grid grid-cols-5 gap-2 text-center text-xs">
             <div>
-              <span className="text-[10px] text-amber-400 block">Calories</span>
-              <span className="font-bold text-[#CCD0CF] font-mono">{Math.round(totals.calories)} kcal</span>
+              <span className="text-[10px] text-[#FF6B2C] block">Calories</span>
+              <span className="font-bold text-[#111111] font-mono">{Math.round(totals.calories)} kcal</span>
             </div>
             <div>
-              <span className="text-[10px] text-emerald-400 block">Protein</span>
-              <span className="font-bold text-[#CCD0CF] font-mono">{totals.protein.toFixed(1)}g</span>
+              <span className="text-[10px] text-[#4A8B0C] block">Protein</span>
+              <span className="font-bold text-[#111111] font-mono">{totals.protein.toFixed(1)}g</span>
             </div>
             <div>
-              <span className="text-[10px] text-cyan-400 block">Carbs</span>
-              <span className="font-bold text-[#CCD0CF] font-mono">{totals.carbs.toFixed(1)}g</span>
+              <span className="text-[10px] text-[#1D63ED] block">Carbs</span>
+              <span className="font-bold text-[#111111] font-mono">{totals.carbs.toFixed(1)}g</span>
             </div>
             <div>
-              <span className="text-[10px] text-amber-400 block">Fat</span>
-              <span className="font-bold text-[#CCD0CF] font-mono">{totals.fat.toFixed(1)}g</span>
+              <span className="text-[10px] text-[#FF6B2C] block">Fat</span>
+              <span className="font-bold text-[#111111] font-mono">{totals.fat.toFixed(1)}g</span>
             </div>
             <div>
               <span className="text-[10px] text-violet-400 block">Fibre</span>
-              <span className="font-bold text-[#CCD0CF] font-mono">{totals.fibre.toFixed(1)}g</span>
+              <span className="font-bold text-[#111111] font-mono">{totals.fibre.toFixed(1)}g</span>
             </div>
           </div>
         </div>
@@ -326,7 +326,7 @@ function ResultsContent() {
         </div>
 
         {error && (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs">
+          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 text-xs">
             {error}
           </div>
         )}
@@ -340,7 +340,7 @@ export default function ResultsPage() {
     <Suspense
       fallback={
         <div className="flex flex-1 items-center justify-center p-12">
-          <Loader2 className="h-6 w-6 animate-spin text-[#9BA8AB]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#71717A]" />
         </div>
       }
     >

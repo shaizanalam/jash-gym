@@ -2,23 +2,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f9fa;
-  --foreground: #06141B;
-  --surface: #ffffff;
-  --surface-raised: #CCD0CF;
-  --border: rgba(74, 92, 106, 0.2);
-  --muted: #4A5C6A;
-  --accent: #253745;
-  --accent-hover: #11212D;
-  --accent-soft: #9BA8AB;
-  --accent-pearl: #CCD0CF;
-  --deep-abyss: #06141B;
-  --dark-navy: #11212D;
-  --slate-blue: #253745;
-  --steel-slate: #4A5C6A;
-  --silver-mist: #9BA8AB;
-  --pearl-white: #CCD0CF;
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --background: #F5F6FA;
+  --foreground: #111111;
+  --surface: #FFFFFF;
+  --surface-raised: #F0F2F7;
+  --border: rgba(17, 17, 17, 0.08);
+  --muted: #71717A;
+  --accent: #FF6B2C;
+  --accent-hover: #FF512F;
+  --accent-blue: #1D63ED;
+  --accent-lime: #7ED321;
+  --accent-gold: #F7971E;
+  --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Apple HIG Safe Area Variables mirrored once at :root */
@@ -32,28 +28,29 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #06141B;
-    --foreground: #CCD0CF;
-    --surface: #11212D;
-    --surface-raised: #253745;
-    --border: rgba(155, 168, 171, 0.22);
-    --muted: #9BA8AB;
-    --accent: #4A5C6A;
-    --accent-hover: #9BA8AB;
-    --accent-soft: rgba(155, 168, 171, 0.2);
-    --accent-pearl: rgba(204, 208, 207, 0.15);
-    --deep-abyss: #06141B;
-    --dark-navy: #11212D;
-    --slate-blue: #253745;
-    --steel-slate: #4A5C6A;
-    --silver-mist: #9BA8AB;
-    --pearl-white: #CCD0CF;
-  }
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.bg-grad-orange {
+  background: linear-gradient(135deg, #FF7B2C 0%, #FF512F 100%);
+}
+
+.bg-grad-blue {
+  background: linear-gradient(135deg, #0099FF 0%, #1D63ED 100%);
+}
+
+.bg-grad-lime {
+  background: linear-gradient(135deg, #B4EC51 0%, #7ED321 100%);
+}
+
+.bg-grad-gold {
+  background: linear-gradient(135deg, #FFE031 0%, #F7971E 100%);
 }
 
 * {
@@ -359,6 +356,56 @@ summary,
   animation: scanBeam 2.5s ease-in-out infinite;
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(255, 81, 47, 0.35);
+  }
+  50% {
+    box-shadow: 0 6px 22px rgba(255, 81, 47, 0.6);
+  }
+}
+
+.animate-ring-pulse {
+  animation: ringPulse 2.8s ease-in-out infinite;
+}
+
+.tactile-card {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.tactile-card:hover {
+  transform: translateY(-2px);
+}
+
+.tactile-card:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-ring-pulse,
+  .animate-scan-beam {
+    animation: none;
+  }
+  .tactile-card:hover,
+  .tactile-card:active {
+    transform: none;
+  }
+}
+
 /* Diffuse Multi-layered Shadows (Impeccable Craft Floor) */
 .shadow-apple-card {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.04);
@@ -368,107 +415,50 @@ summary,
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 
-/* AI Scan Glow Button (adapted from Uiverse.io Spacious74/lazy-dragonfly-64) */
+/* Electric Cobalt Pill Button (Gradient Fitness Style) */
 .btn-ai-glow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 40px;
-  padding: 9px 16px;
+  gap: 6px;
+  min-height: 42px;
+  padding: 10px 20px;
   border: none;
   font-size: 0.875rem;
   line-height: 1.25;
-  font-weight: 500;
+  font-weight: 700;
   cursor: pointer;
   position: relative;
   isolation: isolate;
-  border-radius: 11px;
+  border-radius: 9999px;
   color: #fff;
-  text-shadow: 1px 1px 1px #000;
+  background: linear-gradient(135deg, #0099FF 0%, #1D63ED 100%);
+  box-shadow: 0 8px 20px -4px rgba(29, 99, 237, 0.45);
   text-decoration: none;
   user-select: none;
   white-space: nowrap;
-  transition: all 0.3s ease;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-ai-glow-sm {
-  min-height: 34px;
-  padding: 6px 13px;
+  min-height: 36px;
+  padding: 7px 16px;
   font-size: 0.75rem;
   line-height: 1;
-  border-radius: 10px;
+  border-radius: 9999px;
 }
 
-.btn-ai-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  border-radius: inherit;
-  filter: blur(0);
-  z-index: -2;
-  pointer-events: none;
-  box-shadow: none;
-  background: conic-gradient(
-    #00000000 80deg,
-    #40baf7,
-    #f34ad7,
-    #5bfcc4,
-    #00000000 280deg
-  );
-  transition: all 0.3s ease;
-}
-
-.btn-ai-glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, #5bfcc4, #f593e4, #71a4f0);
-  box-shadow:
-    inset 0px 0px 5px #ffffffa9,
-    inset 0px 27px 23px #000,
-    0px 5px 10px #000000cc;
-  transition: all 0.3s ease;
-}
-
-.btn-ai-glow-sm::after {
-  box-shadow:
-    inset 0px 0px 4px #ffffffa9,
-    inset 0px 22px 18px #000,
-    0px 4px 8px #000000cc;
-}
-
-.btn-ai-glow:hover::before {
-  filter: blur(12px);
-}
-
-.btn-ai-glow:active::before {
-  filter: blur(4px);
-  transform: translateY(1px);
-}
-
-.btn-ai-glow:active::after {
-  box-shadow:
-    inset 0px 0px 5px #ffffffa9,
-    inset 0px 27px 23px #000;
-}
-
-.btn-ai-glow-sm:active::after {
-  box-shadow:
-    inset 0px 0px 4px #ffffffa9,
-    inset 0px 22px 18px #000;
+.btn-ai-glow:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px -4px rgba(29, 99, 237, 0.55);
 }
 
 .btn-ai-glow:active {
-  transform: translateY(2px);
+  transform: scale(0.97);
 }
 
 .btn-ai-glow:focus-visible {
-  outline: 2px solid #5bfcc4;
+  outline: 2px solid #0099FF;
   outline-offset: 2px;
 }
 

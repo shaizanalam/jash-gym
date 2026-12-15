@@ -17,8 +17,8 @@ export function LocalAuthGuard({ children }: { children: React.ReactNode }) {
 
   if (status === "loading" || status === "unauthenticated") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#06141B] text-[#CCD0CF]">
-        <Loader2 className="h-6 w-6 animate-spin text-[#9BA8AB]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#F5F6FA] text-[#111111]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#FF6B2C]" />
       </div>
     )
   }

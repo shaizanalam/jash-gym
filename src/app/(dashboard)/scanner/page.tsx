@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useCallback, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -129,12 +129,12 @@ function AnalyzingOverlay({
     <div
       role="status"
       aria-live="polite"
-      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#06141B]/88 backdrop-blur-md p-6 text-center"
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#F5F6FA] backdrop-blur-md p-6 text-center"
     >
       <HamsterLoader />
       <div className="space-y-1">
-        <p className="text-sm font-semibold text-[#CCD0CF]">{title}</p>
-        <p className="text-xs text-[#9BA8AB]">{subtitle}</p>
+        <p className="text-sm font-semibold text-[#111111]">{title}</p>
+        <p className="text-xs text-[#71717A]">{subtitle}</p>
       </div>
     </div>
   )
@@ -503,12 +503,12 @@ export default function Scanner() {
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto space-y-6">
       {/* Workflow Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 border-b border-[#253745]/40">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 border-b border-black/[0.06]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#CCD0CF] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
             Scan & Analyze Food
           </h1>
-          <p className="text-xs text-[#9BA8AB] mt-0.5">
+          <p className="text-xs text-[#71717A] mt-0.5">
             Identify meal dishes and compute nutritional breakdowns from your plate photo.
           </p>
         </div>
@@ -522,13 +522,13 @@ export default function Scanner() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs space-y-2.5">
+        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 text-xs space-y-2.5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Info className="h-4 w-4 shrink-0 text-rose-400" />
+              <Info className="h-4 w-4 shrink-0 text-rose-600" />
               <span>{error}</span>
             </div>
-            <button onClick={() => setError(null)} className="text-rose-400 hover:text-rose-200">
+            <button onClick={() => setError(null)} className="text-rose-600 hover:text-rose-200">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -581,8 +581,8 @@ export default function Scanner() {
             onDrop={onDrop}
             className={`relative overflow-hidden border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center transition-all duration-150 flex flex-col items-center justify-center min-h-[280px] ${
               isDragging
-                ? "border-[#CCD0CF] bg-[#182C3D]/50"
-                : "border-[#253745] bg-[#0f1b24] hover:border-[#4A5C6A]"
+                ? "border-[#CCD0CF] bg-[#F0F2F7]"
+                : "border-black/[0.06] bg-white hover:border-black/20"
             }`}
           >
             {loading && (
@@ -591,14 +591,14 @@ export default function Scanner() {
                 subtitle="Fetching product details and macronutrient breakdown"
               />
             )}
-            <div className="h-12 w-12 rounded-xl bg-[#11212D] border border-[#253745] flex items-center justify-center text-[#CCD0CF] mb-4">
+            <div className="h-12 w-12 rounded-xl bg-[#F5F6FA] border border-black/[0.06] flex items-center justify-center text-[#111111] mb-4">
               <Upload className="h-6 w-6" />
             </div>
 
-            <h3 className="text-sm sm:text-base font-semibold text-[#CCD0CF]">
+            <h3 className="text-sm sm:text-base font-semibold text-[#111111]">
               Snap or upload your meal
             </h3>
-            <p className="text-xs text-[#9BA8AB] mt-1 max-w-sm">
+            <p className="text-xs text-[#71717A] mt-1 max-w-sm">
               Get instant calories &amp; macros from a plate photo or packaged food barcode.
             </p>
 
@@ -634,9 +634,9 @@ export default function Scanner() {
             </div>
 
             {showBarcodePanel && (
-              <div className="mt-5 w-full max-w-md p-3.5 rounded-xl bg-[#06141B]/70 border border-[#253745] text-left space-y-2">
-                <label className="text-[11px] font-medium text-[#CCD0CF] flex items-center gap-1.5">
-                  <ScanBarcode className="h-3.5 w-3.5 text-emerald-400" />
+              <div className="mt-5 w-full max-w-md p-3.5 rounded-xl bg-[#F5F6FA] border border-black/[0.06] text-left space-y-2">
+                <label className="text-[11px] font-medium text-[#111111] flex items-center gap-1.5">
+                  <ScanBarcode className="h-3.5 w-3.5 text-[#4A8B0C]" />
                   Enter Packaged Food Barcode
                 </label>
                 <div className="flex gap-2">
@@ -679,7 +679,7 @@ export default function Scanner() {
       {/* Step 1.B: Active Camera View */}
       {step === "camera" && (
         <Card className="overflow-hidden">
-          <div className="relative aspect-video sm:aspect-[4/3] w-full bg-[#06141B] flex items-center justify-center">
+          <div className="relative aspect-video sm:aspect-[4/3] w-full bg-[#F5F6FA] flex items-center justify-center">
             <video
               ref={videoRef}
               autoPlay
@@ -699,7 +699,7 @@ export default function Scanner() {
               </button>
             </div>
           </div>
-          <div className="p-4 flex items-center justify-between border-t border-[#253745]/40 bg-[#09131a]">
+          <div className="p-4 flex items-center justify-between border-t border-black/[0.06] bg-white">
             <Button
               variant="outline"
               size="sm"
@@ -728,7 +728,7 @@ export default function Scanner() {
                 subtitle="Identifying dishes, portions, and macronutrients"
               />
             )}
-            <div className="md:col-span-6 relative aspect-video md:aspect-square bg-[#06141B]">
+            <div className="md:col-span-6 relative aspect-video md:aspect-square bg-[#F5F6FA]">
               <img src={imageSrc} alt="Preview" className="w-full h-full object-cover" />
               <button
                 onClick={() => {
@@ -747,15 +747,15 @@ export default function Scanner() {
                 <Badge variant="outline" className="mb-2">
                   Image Ready
                 </Badge>
-                <h3 className="text-base font-semibold text-[#CCD0CF]">
+                <h3 className="text-base font-semibold text-[#111111]">
                   Ready to analyze your meal
                 </h3>
-                <p className="text-xs text-[#9BA8AB] mt-1.5 leading-relaxed">
+                <p className="text-xs text-[#71717A] mt-1.5 leading-relaxed">
                   Our nutritional intelligence will detect dishes, estimate portion sizes, and calculate macronutrients. You will be able to review and adjust portions before saving.
                 </p>
 
                 <div className="mt-4">
-                  <label className="text-[11px] font-medium text-[#9BA8AB] block mb-1">
+                  <label className="text-[11px] font-medium text-[#71717A] block mb-1">
                     Add dish name or notes (optional)
                   </label>
                   <Input
@@ -767,7 +767,7 @@ export default function Scanner() {
                 </div>
               </div>
 
-              <div className="space-y-2 pt-4 border-t border-[#253745]/40">
+              <div className="space-y-2 pt-4 border-t border-black/[0.06]">
                 <Button
                   variant="primary"
                   size="lg"
@@ -816,19 +816,19 @@ export default function Scanner() {
         <div className="space-y-5">
           {reviewNotice && (
             <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs flex items-start gap-2">
-              <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
+              <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#FF6B2C]" />
               <span>{reviewNotice}</span>
             </div>
           )}
 
           {/* Summary Rollup Bar */}
-          <Card className="p-4 bg-[#09131a] border border-[#253745]/70">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#253745]/40">
+          <Card className="p-4 bg-white border border-black/[0.06]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/[0.06]">
               <div>
-                <h3 className="text-sm font-semibold text-[#CCD0CF]">
+                <h3 className="text-sm font-semibold text-[#111111]">
                   Total Meal Nutrition
                 </h3>
-                <p className="text-[11px] text-[#9BA8AB]">
+                <p className="text-[11px] text-[#71717A]">
                   Calculated from {items.length} detected item{items.length === 1 ? "" : "s"}
                 </p>
               </div>
@@ -854,24 +854,24 @@ export default function Scanner() {
 
             <div className="grid grid-cols-4 gap-2 pt-3 text-center">
               <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                <span className="text-[10px] text-amber-400 font-medium block">Calories</span>
-                <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{Math.round(totalCal)}</span>
-                <span className="text-[10px] text-[#9BA8AB] block">kcal</span>
+                <span className="text-[10px] text-[#FF6B2C] font-medium block">Calories</span>
+                <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{Math.round(totalCal)}</span>
+                <span className="text-[10px] text-[#71717A] block">kcal</span>
               </div>
               <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <span className="text-[10px] text-emerald-400 font-medium block">Protein</span>
-                <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totalProtein.toFixed(1)}</span>
-                <span className="text-[10px] text-[#9BA8AB] block">g</span>
+                <span className="text-[10px] text-[#4A8B0C] font-medium block">Protein</span>
+                <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totalProtein.toFixed(1)}</span>
+                <span className="text-[10px] text-[#71717A] block">g</span>
               </div>
               <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-                <span className="text-[10px] text-cyan-400 font-medium block">Carbs</span>
-                <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totalCarbs.toFixed(1)}</span>
-                <span className="text-[10px] text-[#9BA8AB] block">g</span>
+                <span className="text-[10px] text-[#1D63ED] font-medium block">Carbs</span>
+                <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totalCarbs.toFixed(1)}</span>
+                <span className="text-[10px] text-[#71717A] block">g</span>
               </div>
               <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                <span className="text-[10px] text-amber-400 font-medium block">Fat</span>
-                <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totalFat.toFixed(1)}</span>
-                <span className="text-[10px] text-[#9BA8AB] block">g</span>
+                <span className="text-[10px] text-[#FF6B2C] font-medium block">Fat</span>
+                <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totalFat.toFixed(1)}</span>
+                <span className="text-[10px] text-[#71717A] block">g</span>
               </div>
             </div>
           </Card>
@@ -879,7 +879,7 @@ export default function Scanner() {
           {/* Editable Items */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold text-[#CCD0CF] uppercase tracking-wider">
+              <h3 className="text-xs font-semibold text-[#111111] uppercase tracking-wider">
                 Adjust Portion & Confirm Items
               </h3>
               <Button
@@ -911,13 +911,13 @@ export default function Scanner() {
             </div>
 
             {items.map((item, idx) => (
-              <Card key={idx} className="p-4 space-y-3 bg-[#0f1b24]">
+              <Card key={idx} className="p-4 space-y-3 bg-white">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div className="flex-1">
                     <Input
                       value={item.foodName}
                       onChange={(e) => handleFieldChange(idx, "foodName", e.target.value)}
-                      className="font-medium text-sm text-[#CCD0CF]"
+                      className="font-medium text-sm text-[#111111]"
                       placeholder="Food item name"
                     />
                   </div>
@@ -926,7 +926,7 @@ export default function Scanner() {
                     <select
                       value={item.mealCategory}
                       onChange={(e) => handleFieldChange(idx, "mealCategory", e.target.value)}
-                      className="h-10 rounded-xl bg-[#081219] px-2.5 text-xs text-[#CCD0CF] border border-[#253745]/60 focus:outline-none"
+                      className="h-10 rounded-xl bg-[#F5F6FA] px-2.5 text-xs text-[#111111] border border-black/[0.06] focus:outline-none"
                     >
                       {MEAL_CATEGORIES.map((cat) => (
                         <option key={cat.id} value={cat.id}>
@@ -937,7 +937,7 @@ export default function Scanner() {
 
                     <button
                       onClick={() => removeItem(idx)}
-                      className="p-2 text-[#9BA8AB] hover:text-rose-400 hover:bg-[#11212D] rounded-lg transition-colors"
+                      className="p-2 text-[#71717A] hover:text-rose-600 hover:bg-[#ECEEF4] rounded-lg transition-colors"
                       title="Remove item"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -948,7 +948,7 @@ export default function Scanner() {
                 {/* Portion Slider & Value Inputs */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
                   <div>
-                    <label className="text-[10px] text-[#9BA8AB] font-medium block mb-1">
+                    <label className="text-[10px] text-[#71717A] font-medium block mb-1">
                       Portion (grams)
                     </label>
                     <Input
@@ -959,7 +959,7 @@ export default function Scanner() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-amber-400 font-medium block mb-1">
+                    <label className="text-[10px] text-[#FF6B2C] font-medium block mb-1">
                       Calories (kcal)
                     </label>
                     <Input
@@ -970,7 +970,7 @@ export default function Scanner() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-emerald-400 font-medium block mb-1">
+                    <label className="text-[10px] text-[#4A8B0C] font-medium block mb-1">
                       Protein (g)
                     </label>
                     <Input
@@ -982,7 +982,7 @@ export default function Scanner() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-cyan-400 font-medium block mb-1">
+                    <label className="text-[10px] text-[#1D63ED] font-medium block mb-1">
                       Carbs (g)
                     </label>
                     <Input
@@ -994,7 +994,7 @@ export default function Scanner() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-amber-400 font-medium block mb-1">
+                    <label className="text-[10px] text-[#FF6B2C] font-medium block mb-1">
                       Fat (g)
                     </label>
                     <Input

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -92,19 +92,19 @@ export function OnboardingWizard({
   }
 
   return (
-    <div className="rounded-3xl bg-[#0c1822] border border-[#4A5C6A]/50 p-5 sm:p-6 shadow-[0_16px_44px_rgba(0,0,0,0.45)] space-y-5 relative overflow-hidden">
+    <div className="rounded-3xl bg-white border border-black/15 p-5 sm:p-6 shadow-[0_16px_44px_rgba(0,0,0,0.45)] space-y-5 relative overflow-hidden">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4A8B0C] uppercase tracking-wider">
             <Sparkles className="h-3.5 w-3.5" />
             Quick Setup • Step {step} of 2
           </span>
-          <h2 className="text-lg sm:text-xl font-bold text-[#CCD0CF] tracking-tight mt-1">
+          <h2 className="text-lg sm:text-xl font-bold text-[#111111] tracking-tight mt-1">
             {step === 1
               ? `Welcome${firstName && firstName !== "there" ? `, ${firstName}` : ""}! What's your goal?`
               : "You're all set — log your first meal"}
           </h2>
-          <p className="text-xs text-[#9BA8AB] mt-0.5">
+          <p className="text-xs text-[#71717A] mt-0.5">
             {step === 1
               ? "We'll set a personalized daily calorie target for you. You can change this anytime."
               : "Tracking takes seconds. Pick whichever way feels easiest:"}
@@ -115,7 +115,7 @@ export function OnboardingWizard({
           type="button"
           onClick={onDismiss}
           aria-label="Skip setup"
-          className="p-2 rounded-xl text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D] transition-colors shrink-0 cursor-pointer"
+          className="p-2 rounded-xl text-[#71717A] hover:text-[#111111] hover:bg-[#ECEEF4] transition-colors shrink-0 cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -124,13 +124,13 @@ export function OnboardingWizard({
       {step === 1 ? (
         <form onSubmit={handleSaveStep1} className="space-y-4">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs">
               {error}
             </div>
           )}
 
           <div>
-            <span className="text-xs font-medium text-[#CCD0CF] block mb-2">1. Pick your goal</span>
+            <span className="text-xs font-medium text-[#111111] block mb-2">1. Pick your goal</span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {GOAL_CHOICES.map((g) => {
                 const selected = goal === g.id
@@ -142,12 +142,12 @@ export function OnboardingWizard({
                     className={cn(
                       "p-3 rounded-xl border text-left transition-all cursor-pointer touch-manipulation",
                       selected
-                        ? "bg-[#182C3D] border-[#647b8c] text-[#CCD0CF]"
-                        : "bg-[#09131a] border-[#253745]/70 text-[#9BA8AB] hover:border-[#4A5C6A]"
+                        ? "bg-[#F0F2F7] border-[#647b8c] text-[#111111]"
+                        : "bg-white border-black/[0.06] text-[#71717A] hover:border-black/20"
                     )}
                   >
-                    <span className="text-xs font-semibold text-[#CCD0CF] block">{g.label}</span>
-                    <span className="text-[11px] text-[#9BA8AB] block mt-0.5">{g.subtitle}</span>
+                    <span className="text-xs font-semibold text-[#111111] block">{g.label}</span>
+                    <span className="text-[11px] text-[#71717A] block mt-0.5">{g.subtitle}</span>
                   </button>
                 )
               })}
@@ -156,7 +156,7 @@ export function OnboardingWizard({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <span className="text-xs font-medium text-[#CCD0CF] block mb-2">
+              <span className="text-xs font-medium text-[#111111] block mb-2">
                 2. Dietary preference
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -170,8 +170,8 @@ export function OnboardingWizard({
                       className={cn(
                         "px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer",
                         selected
-                          ? "bg-[#182C3D] border-[#647b8c] text-[#CCD0CF]"
-                          : "bg-[#09131a] border-[#253745]/70 text-[#9BA8AB] hover:text-[#CCD0CF]"
+                          ? "bg-[#F0F2F7] border-[#647b8c] text-[#111111]"
+                          : "bg-white border-black/[0.06] text-[#71717A] hover:text-[#111111]"
                       )}
                     >
                       {d.label}
@@ -182,7 +182,7 @@ export function OnboardingWizard({
             </div>
 
             <div>
-              <span className="text-xs font-medium text-[#CCD0CF] block mb-2">
+              <span className="text-xs font-medium text-[#111111] block mb-2">
                 3. Activity level
               </span>
               <div className="grid grid-cols-2 gap-1.5">
@@ -196,8 +196,8 @@ export function OnboardingWizard({
                       className={cn(
                         "px-2.5 py-2 rounded-xl border text-xs font-medium transition-all text-left cursor-pointer",
                         selected
-                          ? "bg-[#182C3D] border-[#647b8c] text-[#CCD0CF]"
-                          : "bg-[#09131a] border-[#253745]/70 text-[#9BA8AB] hover:text-[#CCD0CF]"
+                          ? "bg-[#F0F2F7] border-[#647b8c] text-[#111111]"
+                          : "bg-white border-black/[0.06] text-[#71717A] hover:text-[#111111]"
                       )}
                     >
                       {a.label}
@@ -210,13 +210,13 @@ export function OnboardingWizard({
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-[#CCD0CF]">
-                4. Body stats <span className="text-[#9BA8AB] font-normal">(optional — auto-calculates calories)</span>
+              <span className="text-xs font-medium text-[#111111]">
+                4. Body stats <span className="text-[#71717A] font-normal">(optional — auto-calculates calories)</span>
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="text-[11px] text-[#9BA8AB] block mb-1">Age (yrs)</label>
+                <label className="text-[11px] text-[#71717A] block mb-1">Age (yrs)</label>
                 <Input
                   type="number"
                   min={10}
@@ -228,7 +228,7 @@ export function OnboardingWizard({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-[#9BA8AB] block mb-1">Weight (kg)</label>
+                <label className="text-[11px] text-[#71717A] block mb-1">Weight (kg)</label>
                 <Input
                   type="number"
                   step="0.1"
@@ -241,7 +241,7 @@ export function OnboardingWizard({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-[#9BA8AB] block mb-1">Height (cm)</label>
+                <label className="text-[11px] text-[#71717A] block mb-1">Height (cm)</label>
                 <Input
                   type="number"
                   step="0.1"
@@ -256,14 +256,14 @@ export function OnboardingWizard({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#253745]/50">
-            <div className="text-xs text-[#9BA8AB]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-black/[0.06]">
+            <div className="text-xs text-[#71717A]">
               Daily goal preview:{" "}
-              <span className="font-mono font-semibold text-[#CCD0CF]">
+              <span className="font-mono font-semibold text-[#111111]">
                 {previewCalories.toLocaleString()} kcal/day
               </span>
               {estimated && (
-                <span className="text-emerald-400 ml-1.5">
+                <span className="text-[#4A8B0C] ml-1.5">
                   ({estimated.protein}g protein)
                 </span>
               )}
@@ -295,36 +295,36 @@ export function OnboardingWizard({
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="p-3.5 rounded-2xl bg-[#09131a] border border-[#253745]/70 space-y-1.5">
-              <div className="h-8 w-8 rounded-xl bg-[#182C3D] flex items-center justify-center text-emerald-400">
+            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1.5">
+              <div className="h-8 w-8 rounded-xl bg-[#F0F2F7] flex items-center justify-center text-[#4A8B0C]">
                 <Camera className="h-4 w-4" />
               </div>
-              <p className="text-xs font-semibold text-[#CCD0CF]">1. Snap Your Plate</p>
-              <p className="text-[11px] text-[#9BA8AB] leading-relaxed">
+              <p className="text-xs font-semibold text-[#111111]">1. Snap Your Plate</p>
+              <p className="text-[11px] text-[#71717A] leading-relaxed">
                 Take or upload a meal photo and AI estimates calories &amp; macros.
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#09131a] border border-[#253745]/70 space-y-1.5">
-              <div className="h-8 w-8 rounded-xl bg-[#182C3D] flex items-center justify-center text-cyan-400">
+            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1.5">
+              <div className="h-8 w-8 rounded-xl bg-[#F0F2F7] flex items-center justify-center text-[#1D63ED]">
                 <Utensils className="h-4 w-4" />
               </div>
-              <p className="text-xs font-semibold text-[#CCD0CF]">2. Quick Text Log</p>
-              <p className="text-[11px] text-[#9BA8AB] leading-relaxed">
+              <p className="text-xs font-semibold text-[#111111]">2. Quick Text Log</p>
+              <p className="text-[11px] text-[#71717A] leading-relaxed">
                 Type what you ate like &ldquo;2 rotis &amp; dal&rdquo; for instant nutrition.
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#09131a] border border-[#253745]/70 space-y-1.5">
-              <div className="h-8 w-8 rounded-xl bg-[#182C3D] flex items-center justify-center text-amber-400">
+            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1.5">
+              <div className="h-8 w-8 rounded-xl bg-[#F0F2F7] flex items-center justify-center text-[#FF6B2C]">
                 <ScanBarcode className="h-4 w-4" />
               </div>
-              <p className="text-xs font-semibold text-[#CCD0CF]">3. Barcode Scan</p>
-              <p className="text-[11px] text-[#9BA8AB] leading-relaxed">
+              <p className="text-xs font-semibold text-[#111111]">3. Barcode Scan</p>
+              <p className="text-[11px] text-[#71717A] leading-relaxed">
                 Scan packaged snacks or drinks to pull verified label nutrition.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#253745]/50">
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-black/[0.06]">
             <Button
               type="button"
               variant="outline"

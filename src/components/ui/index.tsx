@@ -12,7 +12,8 @@ export function cn(...inputs: ClassValue[]) {
 export { LiquidGlassCard, LiquidGlassButton } from "./liquid-glass"
 export { AiButton } from "./ai-button"
 export { HamsterLoader } from "./hamster-loader"
-export { SmoothPageTransition, AnimeEntrance } from "./anime-motion"
+export { SmoothPageTransition, AnimeEntrance, CountUpNumber } from "./anime-motion"
+export { AnimatedGroup, TextEffect, SpringNumber, SpringCard } from "./motion-primitives"
 
 // Premium Button component with 150-200ms transitions and tactile response
 export function Button({
@@ -33,23 +34,23 @@ export function Button({
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const variants = {
     primary:
-      "bg-[#CCD0CF] text-[#06141B] hover:bg-white hover:text-[#06141B] font-bold shadow-md active:scale-[0.98] border border-white/20 rounded-full",
+      "bg-grad-blue text-white font-bold shadow-[0_8px_20px_-4px_rgba(29,99,237,0.45)] hover:brightness-105 active:scale-[0.98] rounded-full",
     default:
-      "bg-[#11212D] text-[#CCD0CF] hover:bg-[#182C3D] hover:text-white border border-[#253745]/70 active:scale-[0.98] shadow-xs",
+      "bg-[#111111] text-white hover:bg-[#27272A] active:scale-[0.98] shadow-sm rounded-full",
     accent:
-      "bg-[#253745] text-[#CCD0CF] hover:bg-[#344b5e] hover:text-white active:scale-[0.98] shadow-xs border border-[#4A5C6A]/50",
+      "bg-grad-orange text-white font-bold shadow-[0_8px_20px_-4px_rgba(255,81,47,0.4)] hover:brightness-105 active:scale-[0.98] rounded-full",
     glass:
-      "btn-liquid-glass hover:border-[#4A5C6A]/50 hover:shadow-[#253745]/20 text-[#CCD0CF] active:scale-[0.98]",
+      "bg-white/90 backdrop-blur-md text-[#111111] border border-black/10 hover:bg-white shadow-sm active:scale-[0.98]",
     secondary:
-      "bg-[#162837]/60 text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#1c3346] border border-[#253745]/40 active:scale-[0.98]",
+      "bg-[#F0F2F7] text-[#111111] hover:bg-[#E4E7EF] border border-black/5 active:scale-[0.98]",
     outline:
-      "border border-[#253745] bg-transparent text-[#CCD0CF] hover:bg-[#11212D]/80 hover:text-white hover:border-[#4A5C6A] active:scale-[0.98]",
+      "border border-black/15 bg-white text-[#111111] hover:bg-[#F5F6FA] active:scale-[0.98]",
     ghost:
-      "text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D]/60 active:scale-[0.98]",
+      "text-[#71717A] hover:text-[#111111] hover:bg-black/5 active:scale-[0.98]",
     subtle:
-      "bg-[#11212D]/40 text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D] border border-transparent hover:border-[#253745]/40",
+      "bg-[#F5F6FA] text-[#52525B] hover:text-[#111111] hover:bg-[#ECEEF4] border border-transparent",
     destructive:
-      "bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 active:scale-[0.98]",
+      "bg-rose-500/10 text-rose-600 border border-rose-500/25 hover:bg-rose-500/15 active:scale-[0.98]",
   }
 
   const sizes = {
@@ -85,7 +86,7 @@ export function Button({
   )
 }
 
-// Liquid Glass Card component with refractive depth and specular highlights
+// Crisp Elevated Card component matching Gradient Fitness aesthetic
 export function Card({
   className,
   children,
@@ -99,19 +100,13 @@ export function Card({
   return (
     <div
       className={cn(
-        "relative overflow-hidden",
-        glass
-          ? "liquid-glass rounded-2xl border border-[#253745]/70 shadow-[0_8px_30px_rgba(6,20,27,0.5)]"
-          : "rounded-2xl bg-[#0f1b24]/95 text-[#CCD0CF] border border-[#253745]/50 shadow-xs",
-        hoverable && "liquid-glass-hover transition-all duration-200 hover:border-[#4A5C6A]/70 cursor-pointer",
+        "relative overflow-hidden rounded-[24px] bg-white text-[#111111] border border-black/[0.05] shadow-[0_6px_24px_-6px_rgba(17,17,17,0.06)]",
+        glass && "bg-white/95 backdrop-blur-md",
+        hoverable && "transition-all duration-200 hover:shadow-[0_12px_30px_-8px_rgba(17,17,17,0.1)] hover:-translate-y-0.5 cursor-pointer",
         className
       )}
       {...props}
     >
-      {/* Specular metallic top sheen */}
-      <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#4A5C6A]/20 via-[#253745]/10 to-transparent pointer-events-none rounded-t-2xl" />
-      {/* 1px Specular top edge */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#CCD0CF]/35 to-transparent pointer-events-none" />
       <div className="relative z-10">{children}</div>
     </div>
   )
@@ -136,7 +131,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-sm sm:text-base font-semibold tracking-tight text-[#CCD0CF]", className)}
+      className={cn("text-sm sm:text-base font-bold tracking-tight text-[#111111]", className)}
       {...props}
     >
       {children}
@@ -150,7 +145,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn("text-xs text-[#9BA8AB] leading-relaxed", className)} {...props}>
+    <p className={cn("text-xs text-[#71717A] leading-relaxed", className)} {...props}>
       {children}
     </p>
   )
@@ -190,10 +185,10 @@ export function Input({
     <input
       type={type}
       className={cn(
-        "flex h-11 w-full rounded-xl bg-[#162533] px-4 py-2.5 text-sm text-[#CCD0CF]",
-        "border border-[#253745] placeholder:text-[#9BA8AB]/50",
+        "flex h-11 w-full rounded-2xl bg-[#F5F6FA] px-4 py-2.5 text-sm text-[#111111]",
+        "border border-black/10 placeholder:text-[#71717A]/70",
         "transition-all duration-150",
-        "focus-visible:outline-none focus-visible:border-[#4A5C6A] focus-visible:ring-1 focus-visible:ring-[#4A5C6A]",
+        "focus-visible:outline-none focus-visible:border-[#1D63ED] focus-visible:ring-2 focus-visible:ring-[#1D63ED]/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
@@ -210,10 +205,10 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "flex min-h-[80px] w-full rounded-xl bg-[#081219] px-3.5 py-2.5 text-xs sm:text-sm text-[#CCD0CF]",
-        "border border-[#253745]/60 placeholder:text-[#9BA8AB]/50",
+        "flex min-h-[80px] w-full rounded-2xl bg-[#F5F6FA] px-3.5 py-2.5 text-xs sm:text-sm text-[#111111]",
+        "border border-black/10 placeholder:text-[#71717A]/70",
         "transition-colors duration-150",
-        "focus-visible:outline-none focus-visible:border-[#4A5C6A] focus-visible:ring-1 focus-visible:ring-[#4A5C6A]",
+        "focus-visible:outline-none focus-visible:border-[#1D63ED] focus-visible:ring-2 focus-visible:ring-[#1D63ED]/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
@@ -233,16 +228,16 @@ export function Badge({
   children?: React.ReactNode
 } & React.HTMLAttributes<HTMLDivElement>) {
   const variants = {
-    default: "bg-[#11212D] text-[#CCD0CF] border border-[#253745]/60",
-    secondary: "bg-[#162837]/60 text-[#9BA8AB] border border-[#253745]/40",
-    outline: "border border-[#253745] text-[#9BA8AB] bg-transparent",
-    success: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25",
-    warning: "bg-amber-500/10 text-amber-400 border border-amber-500/25",
-    amber: "bg-amber-500/10 text-amber-400 border border-amber-500/25",
-    cyan: "bg-cyan-500/10 text-cyan-400 border border-cyan-500/25",
-    violet: "bg-violet-500/10 text-violet-400 border border-violet-500/25",
-    destructive: "bg-rose-500/10 text-rose-400 border border-rose-500/25",
-    info: "bg-sky-500/10 text-sky-400 border border-sky-500/25",
+    default: "bg-[#111111] text-white",
+    secondary: "bg-[#F0F2F7] text-[#111111]",
+    outline: "border border-black/15 text-[#52525B] bg-white",
+    success: "bg-[#7ED321]/15 text-[#4A8B0C] border border-[#7ED321]/30",
+    warning: "bg-[#FF6B2C]/15 text-[#D9480F] border border-[#FF6B2C]/30",
+    amber: "bg-[#FF6B2C]/15 text-[#D9480F] border border-[#FF6B2C]/30",
+    cyan: "bg-[#0099FF]/15 text-[#1D63ED] border border-[#0099FF]/30",
+    violet: "bg-violet-500/15 text-violet-700 border border-violet-500/30",
+    destructive: "bg-rose-500/15 text-rose-600 border border-rose-500/30",
+    info: "bg-[#0099FF]/15 text-[#1D63ED] border border-[#0099FF]/30",
   }
 
   return (
@@ -274,14 +269,14 @@ export function Progress({
   const percentage = Math.min(Math.max(0, (value / (max || 1)) * 100), 100)
   return (
     <div
-      className={cn("h-1.5 w-full overflow-hidden rounded-full bg-[#11212D]", className)}
+      className={cn("h-2 w-full overflow-hidden rounded-full bg-[#F0F2F7]", className)}
       role="progressbar"
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={max}
     >
       <div
-        className={cn("h-full transition-all duration-300 ease-out rounded-full bg-[#4A5C6A]", barClassName)}
+        className={cn("h-full transition-all duration-300 ease-out rounded-full bg-[#FF6B2C]", barClassName)}
         style={{ width: `${percentage}%` }}
       />
     </div>
@@ -297,7 +292,7 @@ export function Label({
   className?: string
 }) {
   return (
-    <label className={cn("text-xs font-medium text-[#9BA8AB] block", className)}>
+    <label className={cn("text-xs font-semibold text-[#52525B] block", className)}>
       {children}
     </label>
   )
@@ -307,7 +302,7 @@ export function Label({
 export function Separator({ className }: { className?: string }) {
   return (
     <div
-      className={cn("relative my-3 flex h-[1px] w-full shrink-0 bg-[#253745]/40", className)}
+      className={cn("relative my-3 flex h-[1px] w-full shrink-0 bg-black/[0.06]", className)}
     />
   )
 }
@@ -330,16 +325,16 @@ export function Switch({
       aria-checked={checked}
       onClick={() => onCheckedChange?.(!checked)}
       className={cn(
-        "peer inline-flex h-5 w-9 shrink-0 cursor-pointer touch-manipulation items-center rounded-full border border-transparent transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#4A5C6A] disabled:pointer-events-none disabled:opacity-50",
-        checked ? "bg-[#253745]" : "bg-[#11212D]",
+        "peer inline-flex h-6 w-10 shrink-0 cursor-pointer touch-manipulation items-center rounded-full border border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63ED]/30 disabled:pointer-events-none disabled:opacity-50",
+        checked ? "bg-grad-blue" : "bg-[#E4E7EF]",
         className
       )}
       {...props}
     >
       <span
         className={cn(
-          "pointer-events-none block h-3.5 w-3.5 rounded-full bg-[#CCD0CF] shadow-xs transition-transform duration-150",
-          checked ? "translate-x-4" : "translate-x-0.5"
+          "pointer-events-none block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-150",
+          checked ? "translate-x-5" : "translate-x-1"
         )}
       />
     </button>
@@ -357,7 +352,7 @@ export function Avatar({
   return (
     <div
       className={cn(
-        "h-9 w-9 rounded-full flex items-center justify-center font-semibold text-xs border border-[#253745] bg-[#11212D] text-[#CCD0CF]",
+        "h-9 w-9 rounded-full flex items-center justify-center font-bold text-xs bg-grad-orange text-white shadow-xs",
         className
       )}
     >
@@ -374,7 +369,7 @@ export function Skeleton({
   return (
     <div
       className={cn(
-        "animate-pulse rounded-xl bg-[#11212D]/80",
+        "animate-pulse rounded-2xl bg-[#E4E7EF]",
         className
       )}
       {...props}
@@ -419,20 +414,20 @@ export function BottomSheet({
       />
       <div
         className={cn(
-          "relative z-50 w-full max-w-lg bg-[#0f1b24] border border-[#253745] rounded-t-[24px] sm:rounded-2xl shadow-2xl max-h-[85dvh] flex flex-col overflow-hidden animate-sheet-slide-up",
+          "relative z-50 w-full max-w-lg bg-white border border-black/5 rounded-t-[28px] sm:rounded-[28px] shadow-2xl max-h-[85dvh] flex flex-col overflow-hidden animate-sheet-slide-up",
           className
         )}
       >
-        <div className="flex items-center justify-between p-4 px-5 border-b border-[#253745]/60 shrink-0">
+        <div className="flex items-center justify-between p-4 px-5 border-b border-black/[0.06] shrink-0">
           <div>
-            {title && <h3 className="text-sm font-semibold text-[#CCD0CF]">{title}</h3>}
-            {subtitle && <p className="text-xs text-[#9BA8AB] mt-0.5">{subtitle}</p>}
+            {title && <h3 className="text-sm font-bold text-[#111111]">{title}</h3>}
+            {subtitle && <p className="text-xs text-[#71717A] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D] transition-colors touch-manipulation"
+            className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full text-[#71717A] hover:text-[#111111] hover:bg-[#F5F6FA] transition-colors touch-manipulation"
           >
             <X className="h-4 w-4" />
           </button>

@@ -6,13 +6,15 @@ import Link from "next/link"
 import { Eye, EyeOff } from "lucide-react"
 import { animate } from "animejs"
 import { NutriMentorLogo } from "@/components/ui/logo"
+import { HeroNutritionIllustration } from "@/components/ui/template-illustrations"
 import { useAppSession } from "@/components/providers"
 import { isLocalAppMode } from "@/lib/app-env"
 
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const { signInUser } = useAppSession()
+  const { signInUser, signInWithGoogle } = useAppSession()
+  const [googleLoading, setGoogleLoading] = useState(false)
   const registered = searchParams.get("registered")
   const urlError = searchParams.get("error")
 
@@ -58,7 +60,18 @@ function LoginForm() {
     } catch {
       clearStyles()
     }
-    return () => {
+    const handleGoogleSignIn = async () => {
+    setError("")
+    setSuccess("")
+    setGoogleLoading(true)
+    const result = await signInWithGoogle()
+    if (!result.ok) {
+      setError(result.error || "Google sign-in failed.")
+      setGoogleLoading(false)
+    }
+  }
+
+  return () => {
       try {
         anim?.cancel?.()
       } catch {
@@ -99,94 +112,150 @@ function LoginForm() {
     }
   }
 
+  const handleGoogleSignIn = async () => {
+    setError("")
+    setSuccess("")
+    setGoogleLoading(true)
+    const result = await signInWithGoogle()
+    if (!result.ok) {
+      setError(result.error || "Google sign-in failed.")
+      setGoogleLoading(false)
+    }
+  }
+
   return (
     <div
       ref={cardRef}
-      className="w-full max-w-[380px] overflow-hidden rounded-[32px] bg-[#0c1822] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-[#253745]/70 flex flex-col relative"
+      className="w-full max-w-[390px] overflow-hidden rounded-[36px] bg-white shadow-[0_25px_60px_-15px_rgba(17,17,17,0.14)] border border-black/[0.05] flex flex-col relative"
     >
-      {/* Specular Metallic Top Header */}
-      <div className="relative pt-10 pb-7 px-8 bg-gradient-to-b from-[#4A5C6A]/50 via-[#253745]/30 to-transparent overflow-hidden text-center rounded-t-[32px] flex flex-col items-center">
-        {/* Top Edge Specular Highlight */}
-        <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#CCD0CF]/40 to-transparent pointer-events-none" />
-        <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-32 rounded-full bg-[#9BA8AB]/20 blur-2xl pointer-events-none" />
+      {/* Screen 1 Sunset Orange Hero Header */}
+      <div className="relative pt-8 pb-7 px-7 bg-grad-orange rounded-b-[44px] overflow-hidden text-center text-white flex flex-col items-center">
+        <div className="absolute -left-6 top-10 h-24 w-24 rounded-full bg-white/10 pointer-events-none animate-float-slow" />
+        <div className="absolute -right-8 bottom-4 h-28 w-28 rounded-full bg-[#FFE031]/20 pointer-events-none animate-float-slow" />
 
-        <NutriMentorLogo size="md" href="/" className="relative z-10 mb-3" />
+        <div className="relative z-10 mb-2 bg-white shadow-sm px-3.5 py-1.5 rounded-full">
+          <NutriMentorLogo size="sm" href="/" />
+        </div>
 
-        <h1 className="relative z-10 text-2xl font-extrabold text-[#CCD0CF] tracking-tight leading-snug">
-          Welcome back
+        <span className="relative z-10 text-xs font-extrabold tracking-[0.22em] uppercase mt-1 text-white/95">
+          SHAPE YOUR
+        </span>
+        <h1 className="relative z-10 font-display text-5xl sm:text-6xl leading-[0.95] tracking-wide uppercase mt-0.5 drop-shadow-xs">
+          NUTRITION
         </h1>
-        <p className="relative z-10 text-xs text-[#9BA8AB] mt-1 font-medium">
-          Sign in to your NutriMentor journey
+
+        <HeroNutritionIllustration className="w-52 h-28 mt-1 relative z-10 animate-float-slow" />
+
+        <p className="relative z-10 text-xs text-white/90 mt-1 font-medium">
+          Sign in to continue your daily goals
         </p>
       </div>
 
       {/* Main Form Sheet */}
-      <div className="px-7 pb-8 pt-2 flex-1 flex flex-col">
+      <div className="px-7 pb-8 pt-6 flex-1 flex flex-col">
         {success && (
-          <div className="mb-4 p-3 rounded-xl bg-[#253745]/50 border border-[#9BA8AB]/40 text-[#CCD0CF] text-xs font-medium text-center">
+          <div className="mb-4 p-3 rounded-2xl bg-[#7ED321]/15 border border-[#7ED321]/30 text-[#4A8B0C] text-xs font-semibold text-center">
             {success}
           </div>
         )}
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium text-center">
+          <div className="mb-4 p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-600 text-xs font-semibold text-center">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5 flex-1">
-          {/* Email input pill */}
           <div>
             <input
               type="email"
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-12 px-4 rounded-xl bg-[#162533] text-sm text-[#CCD0CF] placeholder:text-[#9BA8AB]/60 border border-[#253745] focus:outline-none focus:border-[#4A5C6A] focus:ring-1 focus:ring-[#4A5C6A] transition-all"
+              className="w-full h-12 px-5 rounded-full bg-[#F5F6FA] text-sm text-[#111111] placeholder:text-[#71717A] border border-black/[0.07] focus:outline-none focus:border-[#1D63ED] focus:ring-2 focus:ring-[#1D63ED]/20 transition-all"
               required
             />
           </div>
 
-          {/* Password input with toggle button */}
           <div className="relative flex items-center">
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full h-12 pl-4 pr-11 rounded-xl bg-[#162533] text-sm text-[#CCD0CF] placeholder:text-[#9BA8AB]/60 border border-[#253745] focus:outline-none focus:border-[#4A5C6A] focus:ring-1 focus:ring-[#4A5C6A] transition-all"
+              className="w-full h-12 pl-5 pr-12 rounded-full bg-[#F5F6FA] text-sm text-[#111111] placeholder:text-[#71717A] border border-black/[0.07] focus:outline-none focus:border-[#1D63ED] focus:ring-2 focus:ring-[#1D63ED]/20 transition-all"
               required
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 p-1 text-[#9BA8AB] hover:text-[#CCD0CF] transition-colors"
+              className="absolute right-4 p-1 text-[#71717A] hover:text-[#111111] transition-colors"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
 
-          {/* Main Action Button - Silver Pill matching reference */}
+          {/* Screen 1 Electric Cobalt Blue CTA Pill */}
           <button
             type="submit"
-            disabled={loading}
-            className="w-full h-12 mt-3 rounded-full bg-[#CCD0CF] hover:bg-white text-[#06141B] text-sm font-bold shadow-md hover:shadow-lg active:scale-[0.98] transition-all duration-150 flex items-center justify-center cursor-pointer"
+            disabled={loading || googleLoading}
+            className="w-full h-12 mt-3 rounded-full bg-grad-blue text-white text-sm font-extrabold uppercase tracking-wider shadow-[0_10px_24px_-4px_rgba(29,99,237,0.5)] hover:brightness-105 active:scale-[0.98] transition-all duration-150 flex items-center justify-center cursor-pointer disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Log in"}
           </button>
         </form>
 
+        {!isLocalAppMode() && (
+          <>
+            <div className="my-4 flex items-center gap-3">
+              <div className="h-[1px] flex-1 bg-black/[0.08]" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
+                or
+              </span>
+              <div className="h-[1px] flex-1 bg-black/[0.08]" />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleGoogleSignIn}
+              disabled={loading || googleLoading}
+              className="w-full h-12 rounded-full bg-white hover:bg-[#F5F6FA] text-[#111111] text-sm font-bold border border-black/15 shadow-xs active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+            >
+              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.09.73-2.49 1.16-4.23 1.16-3.26 0-6.02-2.2-7-5.16H1.01v3.14C3.05 21.2 7.21 24 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5 13.99c-.25-.73-.39-1.51-.39-2.32 0-.81.14-1.59.39-2.32V6.21H1.01C.37 7.49 0 8.95 0 11.67c0 2.72.37 4.18 1.01 5.46l3.99-3.14Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.8 1.01 6.21l3.99 3.14c.98-2.96 3.74-4.6 7-4.6Z"
+                />
+              </svg>
+              <span>{googleLoading ? "Connecting to Google..." : "Continue with Google"}</span>
+            </button>
+          </>
+        )}
+
         {/* Footer Link */}
-        <div className="mt-6 text-center text-xs text-[#9BA8AB]">
-          Don&apos;t have an account?{" "}
+        <div className="mt-6 text-center text-xs text-[#71717A]">
+          Not a member?{" "}
           <Link
             href="/signup"
-            className="text-[#CCD0CF] font-semibold underline underline-offset-2 ml-1"
+            className="text-[#1D63ED] font-bold hover:underline ml-1"
           >
-            Sign up here
+            Sign up now
           </Link>
         </div>
+        <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-[#FF6B2C]" />
       </div>
     </div>
   )
@@ -194,10 +263,10 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-[#06141B] px-4 py-8 sm:p-6">
+    <div className="min-h-dvh flex items-center justify-center bg-[#F5F6FA] px-4 py-8 sm:p-6">
       <Suspense
         fallback={
-          <div className="w-full max-w-[380px] h-[520px] bg-white dark:bg-[#11212D] rounded-[36px] shadow-xl animate-pulse" />
+          <div className="w-full max-w-[390px] h-[520px] bg-white rounded-[36px] shadow-xl animate-pulse" />
         }
       >
         <LoginForm />

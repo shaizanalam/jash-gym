@@ -50,26 +50,12 @@ export function LiquidGlassCard({
         } as React.CSSProperties
       }
       className={cn(
-        "liquid-glass liquid-glass-hover rounded-3xl p-5 relative overflow-hidden group border border-[#253745]/70 bg-[#0f1b24]/90",
-        isHovered && "ring-1 ring-[#4A5C6A]/50",
+        "rounded-3xl p-5 relative overflow-hidden group border border-black/[0.05] bg-white shadow-[0_10px_30px_-8px_rgba(17,17,17,0.06)]",
+        isHovered && "ring-1 ring-[#1D63ED]/25",
         className
       )}
       {...props}
     >
-      {/* Specular Metallic Top Sheen */}
-      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#4A5C6A]/30 via-[#253745]/15 to-transparent pointer-events-none rounded-t-3xl" />
-      {/* Specular Edge Highlight */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#CCD0CF]/40 to-transparent pointer-events-none" />
-
-      {/* Internal Glare Flare */}
-      <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(400px circle at ${mousePos.x}% ${mousePos.y}%, rgba(204,208,207,0.12), transparent 45%)`,
-        }}
-      />
-
       <div className="relative z-10">{children}</div>
     </div>
   )

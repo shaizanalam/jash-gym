@@ -1,5 +1,8 @@
 import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
+import GoogleProvider from "next-auth/providers/google"
+import Auth0Provider from "next-auth/providers/auth0"
+import { PrismaAdapter } from "@auth/prisma-adapter"
 import bcrypt from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 
@@ -11,7 +14,14 @@ if (process.env.AUTH_URL?.includes("localhost")) {
   delete process.env.AUTH_URL
 }
 
+const auth0Issuer =
+  process.env.AUTH0_ISSUER ||
+  (process.env.AUTH0_DOMAIN
+    ? `https://${process.env.AUTH0_DOMAIN.replace(/^https?:\/\//, "").replace(/\/$/, "")}`
+    : undefined)
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  adapter: PrismaAdapter(prisma),
   trustHost: true,
   secret:
     process.env.AUTH_SECRET ||
@@ -26,6 +36,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     error: "/login",
   },
   providers: [
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            allowDangerousEmailAccountLinking: true,
+          }),
+        ]
+      : []),
+    ...(process.env.AUTH0_CLIENT_ID &&
+    process.env.AUTH0_CLIENT_SECRET &&
+    auth0Issuer
+      ? [
+          Auth0Provider({
+            clientId: process.env.AUTH0_CLIENT_ID,
+            clientSecret: process.env.AUTH0_CLIENT_SECRET,
+            issuer: auth0Issuer,
+            allowDangerousEmailAccountLinking: true,
+          }),
+        ]
+      : []),
     CredentialsProvider({
       name: "credentials",
       credentials: {

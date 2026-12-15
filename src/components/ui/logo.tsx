@@ -8,6 +8,7 @@ interface LogoProps {
   iconOnly?: boolean
   size?: "sm" | "md" | "lg" | "xl"
   href?: string
+  variant?: "dark" | "light"
 }
 
 /**
@@ -48,12 +49,13 @@ export function NutriMentorLogo({
   iconOnly = false,
   size = "md",
   href = "/",
+  variant = "dark",
 }: LogoProps) {
   const sizeMap = {
-    sm: { height: 26, width: 110, iconSize: 26 },
-    md: { height: 32, width: 136, iconSize: 32 },
-    lg: { height: 42, width: 178, iconSize: 42 },
-    xl: { height: 54, width: 230, iconSize: 54 },
+    sm: { iconSize: 24, textClass: "text-base", gap: "gap-2" },
+    md: { iconSize: 30, textClass: "text-lg", gap: "gap-2.5" },
+    lg: { iconSize: 38, textClass: "text-2xl", gap: "gap-3" },
+    xl: { iconSize: 48, textClass: "text-3xl", gap: "gap-3.5" },
   }
 
   const current = sizeMap[size] || sizeMap.md
@@ -67,17 +69,32 @@ export function NutriMentorLogo({
     </div>
   ) : (
     <div
-      style={{ height: current.height, width: current.width }}
-      className={cn("relative inline-flex items-center select-none group shrink-0", className)}
+      className={cn(
+        "inline-flex items-center select-none group shrink-0",
+        current.gap,
+        className
+      )}
     >
-      <Image
-        src="/logo.png"
-        alt="NutriMentor"
-        width={current.width * 2}
-        height={current.height * 2}
-        className="w-full h-full object-contain pointer-events-none transition-transform duration-200 group-hover:scale-[1.02]"
-        priority
+      <NutriMentorIcon
+        size={current.iconSize}
+        className="transition-transform duration-200 group-hover:scale-105"
       />
+      <span
+        className={cn(
+          "font-extrabold tracking-tight leading-none",
+          current.textClass
+        )}
+      >
+        <span className={variant === "light" ? "text-white" : "text-[#111111]"}>
+          Nutri
+        </span>
+        <span className={variant === "light" ? "text-lime-300" : "text-emerald-600"}>
+          Ment
+        </span>
+        <span className={variant === "light" ? "text-amber-300" : "text-[#FF6B2C]"}>
+          or
+        </span>
+      </span>
     </div>
   )
 

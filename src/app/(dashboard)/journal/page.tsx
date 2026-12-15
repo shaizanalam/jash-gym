@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Suspense, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
@@ -280,12 +280,12 @@ function JournalContent() {
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6 w-full">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 border-b border-[#253745]/40">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 border-b border-black/[0.06]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#CCD0CF] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
             Food Journal
           </h1>
-          <p className="text-xs text-[#9BA8AB] mt-0.5">
+          <p className="text-xs text-[#71717A] mt-0.5">
             Logged meals and nutritional breakdown with expandable details.
           </p>
         </div>
@@ -302,51 +302,51 @@ function JournalContent() {
       </div>
 
       {/* Daily Nutrition Roll-Up Strip (Compact) */}
-      <Card className="p-4 bg-[#09131a] border border-[#253745]/60">
-        <div className="flex items-center justify-between pb-2 border-b border-[#253745]/40 text-xs">
-          <span className="font-medium text-[#9BA8AB]">Daily Intake Roll-Up</span>
+      <Card className="p-4 bg-white border border-black/[0.06]">
+        <div className="flex items-center justify-between pb-2 border-b border-black/[0.06] text-xs">
+          <span className="font-medium text-[#71717A]">Daily Intake Roll-Up</span>
           <div className="flex items-center gap-3">
             <Link
               href="/profile#targets"
-              className="inline-flex items-center gap-1 text-[11px] text-[#9BA8AB] hover:text-[#CCD0CF] transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] text-[#71717A] hover:text-[#111111] transition-colors"
             >
               <SlidersHorizontal className="h-3 w-3" />
               Edit targets
             </Link>
-            <span className="font-mono text-[#CCD0CF]">{entries.length} items logged</span>
+            <span className="font-mono text-[#111111]">{entries.length} items logged</span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3 text-center">
           <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex flex-col justify-between">
-            <span className="text-[10px] text-amber-400 font-medium block">Calories</span>
-            <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{Math.round(totals.calories)}</span>
-            <span className="text-[10px] text-[#9BA8AB] block tabular-nums">/ {targets.calories.toLocaleString()} kcal</span>
-            <Progress value={totals.calories} max={targets.calories} className="h-1 mt-1.5 bg-[#11212D]" barClassName="bg-amber-500" />
+            <span className="text-[10px] text-[#FF6B2C] font-medium block">Calories</span>
+            <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{Math.round(totals.calories)}</span>
+            <span className="text-[10px] text-[#71717A] block tabular-nums">/ {targets.calories.toLocaleString()} kcal</span>
+            <Progress value={totals.calories} max={targets.calories} className="h-1 mt-1.5 bg-[#F5F6FA]" barClassName="bg-amber-500" />
           </div>
           <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col justify-between">
-            <span className="text-[10px] text-emerald-400 font-medium block">Protein</span>
-            <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totals.protein.toFixed(1)}</span>
-            <span className="text-[10px] text-[#9BA8AB] block tabular-nums">/ {targets.protein}g</span>
-            <Progress value={totals.protein} max={targets.protein} className="h-1 mt-1.5 bg-[#11212D]" barClassName="bg-emerald-500" />
+            <span className="text-[10px] text-[#4A8B0C] font-medium block">Protein</span>
+            <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totals.protein.toFixed(1)}</span>
+            <span className="text-[10px] text-[#71717A] block tabular-nums">/ {targets.protein}g</span>
+            <Progress value={totals.protein} max={targets.protein} className="h-1 mt-1.5 bg-[#F5F6FA]" barClassName="bg-emerald-500" />
           </div>
           <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex flex-col justify-between">
-            <span className="text-[10px] text-cyan-400 font-medium block">Carbs</span>
-            <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totals.carbs.toFixed(1)}</span>
-            <span className="text-[10px] text-[#9BA8AB] block tabular-nums">/ {targets.carbs}g</span>
-            <Progress value={totals.carbs} max={targets.carbs} className="h-1 mt-1.5 bg-[#11212D]" barClassName="bg-cyan-500" />
+            <span className="text-[10px] text-[#1D63ED] font-medium block">Carbs</span>
+            <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totals.carbs.toFixed(1)}</span>
+            <span className="text-[10px] text-[#71717A] block tabular-nums">/ {targets.carbs}g</span>
+            <Progress value={totals.carbs} max={targets.carbs} className="h-1 mt-1.5 bg-[#F5F6FA]" barClassName="bg-cyan-500" />
           </div>
           <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex flex-col justify-between">
-            <span className="text-[10px] text-amber-400 font-medium block">Fat</span>
-            <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totals.fat.toFixed(1)}</span>
-            <span className="text-[10px] text-[#9BA8AB] block tabular-nums">/ {targets.fat}g</span>
-            <Progress value={totals.fat} max={targets.fat} className="h-1 mt-1.5 bg-[#11212D]" barClassName="bg-amber-500" />
+            <span className="text-[10px] text-[#FF6B2C] font-medium block">Fat</span>
+            <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totals.fat.toFixed(1)}</span>
+            <span className="text-[10px] text-[#71717A] block tabular-nums">/ {targets.fat}g</span>
+            <Progress value={totals.fat} max={targets.fat} className="h-1 mt-1.5 bg-[#F5F6FA]" barClassName="bg-amber-500" />
           </div>
           <div className="p-2.5 rounded-xl bg-violet-500/10 border border-violet-500/20 col-span-2 sm:col-span-1 flex flex-col justify-between">
             <span className="text-[10px] text-violet-400 font-medium block">Fibre</span>
-            <span className="text-base font-bold text-[#CCD0CF] tabular-nums font-mono">{totals.fibre.toFixed(1)}</span>
-            <span className="text-[10px] text-[#9BA8AB] block tabular-nums">/ {targets.fibre}g</span>
-            <Progress value={totals.fibre} max={targets.fibre} className="h-1 mt-1.5 bg-[#11212D]" barClassName="bg-violet-500" />
+            <span className="text-base font-bold text-[#111111] tabular-nums font-mono">{totals.fibre.toFixed(1)}</span>
+            <span className="text-[10px] text-[#71717A] block tabular-nums">/ {targets.fibre}g</span>
+            <Progress value={totals.fibre} max={targets.fibre} className="h-1 mt-1.5 bg-[#F5F6FA]" barClassName="bg-violet-500" />
           </div>
         </div>
       </Card>
@@ -375,16 +375,16 @@ function JournalContent() {
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[#081219] px-2.5 py-1 rounded-xl border border-[#253745]/60 text-xs">
-          <Calendar className="h-3.5 w-3.5 text-[#9BA8AB]" />
+        <div className="flex items-center gap-1.5 bg-[#F5F6FA] px-2.5 py-1 rounded-xl border border-black/[0.06] text-xs">
+          <Calendar className="h-3.5 w-3.5 text-[#71717A]" />
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="bg-transparent text-[#CCD0CF] text-xs outline-none cursor-pointer"
+            className="bg-transparent text-[#111111] text-xs outline-none cursor-pointer"
           />
           {date && (
-            <button onClick={() => setDate("")} className="text-[#9BA8AB] hover:text-[#CCD0CF] ml-1">
+            <button onClick={() => setDate("")} className="text-[#71717A] hover:text-[#111111] ml-1">
               <X className="h-3 w-3" />
             </button>
           )}
@@ -399,13 +399,13 @@ function JournalContent() {
           const categoryCalories = catEntries.reduce((s, e) => s + (e.calories || 0), 0)
 
           return (
-            <Card key={cat.id} className="overflow-hidden bg-[#0f1b24] border border-[#253745]/60">
+            <Card key={cat.id} className="overflow-hidden bg-white border border-black/[0.06]">
               {/* Category Header */}
-              <div className="py-2.5 px-4 bg-[#09131a] border-b border-[#253745]/40 flex items-center justify-between">
+              <div className="py-2.5 px-4 bg-white border-b border-black/[0.06] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <cat.icon className="h-3.5 w-3.5 text-[#9BA8AB]" />
-                  <span className="font-semibold text-xs text-[#CCD0CF]">{cat.label}</span>
-                  <span className="text-[11px] text-[#9BA8AB]">
+                  <cat.icon className="h-3.5 w-3.5 text-[#71717A]" />
+                  <span className="font-semibold text-xs text-[#111111]">{cat.label}</span>
+                  <span className="text-[11px] text-[#71717A]">
                     ({catEntries.length} {catEntries.length === 1 ? "item" : "items"})
                   </span>
                 </div>
@@ -415,12 +415,12 @@ function JournalContent() {
               </div>
 
               {/* Items List */}
-              <div className="divide-y divide-[#253745]/30">
+              <div className="divide-y divide-black/[0.06]">
                 {catEntries.map((entry) => {
                   const isExpanded = expandedId === entry.id
 
                   return (
-                    <div key={entry.id} className="transition-colors hover:bg-[#11212D]/40">
+                    <div key={entry.id} className="transition-colors hover:bg-[#ECEEF4]">
                       {/* Main Entry Row */}
                       <div className="flex items-center justify-between p-3 sm:px-4 gap-3">
                         {/* Food Thumbnail or Icon */}
@@ -429,33 +429,33 @@ function JournalContent() {
                             <img
                               src={entry.sourceImage.storageUrl}
                               alt={entry.foodName}
-                              className="h-10 w-10 rounded-xl object-cover border border-[#253745] shrink-0"
+                              className="h-10 w-10 rounded-xl object-cover border border-black/[0.06] shrink-0"
                             />
                           ) : (
-                            <div className="h-9 w-9 rounded-xl bg-[#11212D] border border-[#253745]/60 flex items-center justify-center text-xs font-semibold text-[#CCD0CF] shrink-0">
+                            <div className="h-9 w-9 rounded-xl bg-[#F5F6FA] border border-black/[0.06] flex items-center justify-center text-xs font-semibold text-[#111111] shrink-0">
                               {entry.foodName.charAt(0).toUpperCase()}
                             </div>
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <span className="font-medium text-xs sm:text-sm text-[#CCD0CF] block truncate">
+                            <span className="font-medium text-xs sm:text-sm text-[#111111] block truncate">
                               {entry.foodName}
                             </span>
-                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#9BA8AB] mt-0.5">
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#71717A] mt-0.5">
                               <span>{entry.estimatedPortionG}g</span>
                               <span>•</span>
-                              <span className="text-emerald-400">P: {entry.proteinG}g</span>
+                              <span className="text-[#4A8B0C]">P: {entry.proteinG}g</span>
                               <span>•</span>
-                              <span className="text-cyan-400">C: {entry.carbsG}g</span>
+                              <span className="text-[#1D63ED]">C: {entry.carbsG}g</span>
                               <span>•</span>
-                              <span className="text-amber-400">F: {entry.fatG}g</span>
+                              <span className="text-[#FF6B2C]">F: {entry.fatG}g</span>
                             </div>
                           </div>
                         </div>
 
                         {/* Calories & Action Controls */}
                         <div className="flex items-center gap-3 shrink-0">
-                          <span className="text-xs sm:text-sm font-semibold text-[#CCD0CF] font-mono tabular-nums">
+                          <span className="text-xs sm:text-sm font-semibold text-[#111111] font-mono tabular-nums">
                             {Math.round(entry.calories)} kcal
                           </span>
 
@@ -463,7 +463,7 @@ function JournalContent() {
                             <button
                               type="button"
                               onClick={() => setExpandedId(isExpanded ? null : entry.id)}
-                              className="p-2 text-[#9BA8AB] hover:text-[#CCD0CF] rounded-lg transition-colors touch-manipulation"
+                              className="p-2 text-[#71717A] hover:text-[#111111] rounded-lg transition-colors touch-manipulation"
                               title="Expand details"
                             >
                               {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -471,7 +471,7 @@ function JournalContent() {
                             <button
                               type="button"
                               onClick={() => openEditModal(entry)}
-                              className="p-2 text-[#9BA8AB] hover:text-[#CCD0CF] rounded-lg transition-colors touch-manipulation"
+                              className="p-2 text-[#71717A] hover:text-[#111111] rounded-lg transition-colors touch-manipulation"
                               title="Edit item"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
@@ -479,7 +479,7 @@ function JournalContent() {
                             <button
                               type="button"
                               onClick={() => deleteEntry(entry.id)}
-                              className="p-2 text-[#9BA8AB] hover:text-rose-400 rounded-lg transition-colors touch-manipulation"
+                              className="p-2 text-[#71717A] hover:text-rose-600 rounded-lg transition-colors touch-manipulation"
                               title="Delete entry"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -490,18 +490,18 @@ function JournalContent() {
 
                       {/* Expandable Details Drawer */}
                       {isExpanded && (
-                        <div className="px-4 pb-3 pt-1 bg-[#09131a]/60 text-xs text-[#9BA8AB] border-t border-[#253745]/30 space-y-2">
+                        <div className="px-4 pb-3 pt-1 bg-white text-xs text-[#71717A] border-t border-black/[0.06] space-y-2">
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[11px]">
-                            <div>Portion: <span className="text-[#CCD0CF]">{entry.estimatedPortionG}g</span></div>
+                            <div>Portion: <span className="text-[#111111]">{entry.estimatedPortionG}g</span></div>
                             <div>Fibre: <span className="text-violet-400">{entry.fibreG || 0}g</span></div>
-                            <div>Detection: <span className="text-[#CCD0CF]">{entry.isAiGenerated ? "AI Estimated" : "Manual Log"}</span></div>
+                            <div>Detection: <span className="text-[#111111]">{entry.isAiGenerated ? "AI Estimated" : "Manual Log"}</span></div>
                             <div className="flex items-center gap-1">
                               <Clock className="h-3 w-3" />
                               <span>{new Date(entry.loggedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
                             </div>
                           </div>
                           {entry.notes && (
-                            <p className="text-[11px] text-[#CCD0CF]/80 italic pt-1">
+                            <p className="text-[11px] text-[#111111]/80 italic pt-1">
                               Notes: {entry.notes}
                             </p>
                           )}
@@ -516,10 +516,10 @@ function JournalContent() {
         })}
 
         {entries.length === 0 && !loading && (
-          <Card className="border-dashed border-2 border-[#253745]/60 p-10 text-center rounded-2xl bg-[#06141B]/20">
-            <Utensils className="h-8 w-8 text-[#9BA8AB]/40 mx-auto mb-2" />
-            <h3 className="font-semibold text-[#CCD0CF] text-sm">No Food Entries Found</h3>
-            <p className="text-xs text-[#9BA8AB] max-w-sm mx-auto mt-1 mb-4">
+          <Card className="border-dashed border-2 border-black/[0.06] p-10 text-center rounded-2xl bg-[#F5F6FA]">
+            <Utensils className="h-8 w-8 text-[#71717A] mx-auto mb-2" />
+            <h3 className="font-semibold text-[#111111] text-sm">No Food Entries Found</h3>
+            <p className="text-xs text-[#71717A] max-w-sm mx-auto mt-1 mb-4">
               {date ? "No entries logged on this selected date." : "Your journal is empty. Log a meal or scan your plate to start tracking."}
             </p>
             <div className="flex items-center justify-center gap-2">
@@ -545,7 +545,7 @@ function JournalContent() {
         <div className="space-y-4">
           {!editingEntry && (
             <div>
-              <p className="text-[10px] font-semibold text-[#9BA8AB] uppercase tracking-wider mb-2">
+              <p className="text-[10px] font-semibold text-[#71717A] uppercase tracking-wider mb-2">
                 Quick 1-Tap Suggestions
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -554,7 +554,7 @@ function JournalContent() {
                     key={p.name}
                     type="button"
                     onClick={() => applyPreset(p)}
-                    className="text-xs px-2.5 py-1 rounded-lg border border-[#253745] bg-[#11212D]/60 hover:bg-[#182C3D] hover:text-white transition-colors text-[#CCD0CF]"
+                    className="text-xs px-2.5 py-1 rounded-lg border border-black/[0.06] bg-[#F5F6FA] hover:bg-[#ECEEF4] hover:text-white transition-colors text-[#111111]"
                   >
                     + {p.name}
                   </button>
@@ -565,7 +565,7 @@ function JournalContent() {
 
           <form onSubmit={handleSubmit} className="space-y-3.5 pt-1">
             <div>
-              <label className="text-xs font-medium text-[#9BA8AB] block mb-1">
+              <label className="text-xs font-medium text-[#71717A] block mb-1">
                 Dish or Food Name *
               </label>
               <div className="flex gap-2">
@@ -590,7 +590,7 @@ function JournalContent() {
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
                     <>
-                      <Sparkles className="h-3.5 w-3.5 mr-1 text-[#CCD0CF]" />
+                      <Sparkles className="h-3.5 w-3.5 mr-1 text-[#111111]" />
                       Estimate
                     </>
                   )}
@@ -600,13 +600,13 @@ function JournalContent() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-medium text-[#9BA8AB] block mb-1">
+                <label className="text-xs font-medium text-[#71717A] block mb-1">
                   Category
                 </label>
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="w-full h-10 rounded-xl bg-[#081219] px-3 text-xs text-[#CCD0CF] border border-[#253745]/60 focus:outline-none"
+                  className="w-full h-10 rounded-xl bg-[#F5F6FA] px-3 text-xs text-[#111111] border border-black/[0.06] focus:outline-none"
                 >
                   {MEAL_CATEGORIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -616,7 +616,7 @@ function JournalContent() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-[#9BA8AB] block mb-1">
+                <label className="text-xs font-medium text-[#71717A] block mb-1">
                   Portion (grams)
                 </label>
                 <Input
@@ -630,15 +630,15 @@ function JournalContent() {
             </div>
 
             {/* Nutrition Preview + Collapsible Manual Edit */}
-            <div className="rounded-xl bg-[#09131a] border border-[#253745]/60 p-3 space-y-2.5">
+            <div className="rounded-xl bg-white border border-black/[0.06] p-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs text-[#CCD0CF] font-mono tabular-nums">
+                <div className="text-xs text-[#111111] font-mono tabular-nums">
                   {hasEstimated ? (
                     <span>
                       <strong>{Math.round(Number(formCalories) || 0)} kcal</strong> · P {formProtein}g · C {formCarbs}g · F {formFat}g
                     </span>
                   ) : (
-                    <span className="font-sans text-[#9BA8AB]">
+                    <span className="font-sans text-[#71717A]">
                       Nutrition will auto-calculate on save
                     </span>
                   )}
@@ -649,16 +649,16 @@ function JournalContent() {
                     setShowMacroInputs((prev) => !prev)
                     setHasEstimated(true)
                   }}
-                  className="text-[11px] font-medium text-[#9BA8AB] hover:text-[#CCD0CF] underline underline-offset-2 shrink-0 cursor-pointer"
+                  className="text-[11px] font-medium text-[#71717A] hover:text-[#111111] underline underline-offset-2 shrink-0 cursor-pointer"
                 >
                   {showMacroInputs ? "Hide numbers" : "Edit numbers"}
                 </button>
               </div>
 
               {showMacroInputs && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#253745]/40">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-black/[0.06]">
                   <div>
-                    <label className="text-[10px] text-amber-400 block mb-1">Calories (kcal)</label>
+                    <label className="text-[10px] text-[#FF6B2C] block mb-1">Calories (kcal)</label>
                     <Input
                       type="number"
                       value={formCalories}
@@ -671,7 +671,7 @@ function JournalContent() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-emerald-400 block mb-1">Protein (g)</label>
+                    <label className="text-[10px] text-[#4A8B0C] block mb-1">Protein (g)</label>
                     <Input
                       type="number"
                       step="0.1"
@@ -685,7 +685,7 @@ function JournalContent() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-cyan-400 block mb-1">Carbs (g)</label>
+                    <label className="text-[10px] text-[#1D63ED] block mb-1">Carbs (g)</label>
                     <Input
                       type="number"
                       step="0.1"
@@ -699,7 +699,7 @@ function JournalContent() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-amber-400 block mb-1">Fat (g)</label>
+                    <label className="text-[10px] text-[#FF6B2C] block mb-1">Fat (g)</label>
                     <Input
                       type="number"
                       step="0.1"
@@ -716,7 +716,7 @@ function JournalContent() {
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#253745]/40">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-black/[0.06]">
               <Button
                 type="button"
                 variant="outline"

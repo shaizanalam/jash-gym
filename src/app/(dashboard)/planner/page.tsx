@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -168,18 +168,18 @@ export default function PlannerPage() {
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-5 max-w-5xl w-full mx-auto">
       {/* Header & Date Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 border-b border-[#253745]/40">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 border-b border-black/[0.06]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#CCD0CF] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
             Meal Planner
           </h1>
-          <p className="text-xs text-[#9BA8AB] mt-0.5">
+          <p className="text-xs text-[#71717A] mt-0.5">
             Plan your daily nutrition routine and track completed meals.
           </p>
         </div>
 
         {/* Date Selector Controls */}
-        <div className="flex items-center gap-1.5 bg-[#09131a] p-1 rounded-xl border border-[#253745]/60">
+        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-black/[0.06]">
           <Button
             variant="ghost"
             size="icon"
@@ -200,12 +200,12 @@ export default function PlannerPage() {
           </Button>
 
           <div className="flex items-center gap-1 px-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#9BA8AB]" />
+            <Calendar className="h-3.5 w-3.5 text-[#71717A]" />
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="bg-transparent text-xs font-medium text-[#CCD0CF] border-none outline-none cursor-pointer"
+              className="bg-transparent text-xs font-medium text-[#111111] border-none outline-none cursor-pointer"
             />
           </div>
 
@@ -222,12 +222,12 @@ export default function PlannerPage() {
       </div>
 
       {/* Routine Completion Progress Card (Compact) */}
-      <Card className="p-4 bg-[#09131a] border border-[#253745]/60">
+      <Card className="p-4 bg-white border border-black/[0.06]">
         <div className="flex items-center justify-between pb-2 text-xs">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            <span className="font-semibold text-[#CCD0CF]">Day&apos;s Progress</span>
-            <span className="text-[#9BA8AB]">
+            <CheckCircle2 className="h-4 w-4 text-[#4A8B0C]" />
+            <span className="font-semibold text-[#111111]">Day&apos;s Progress</span>
+            <span className="text-[#71717A]">
               {totalCount === 0
                 ? "Plan meals ahead for the day — tap + Add on any slot below"
                 : `${completedCount} of ${totalCount} dishes completed (${completionPct}%)`}
@@ -243,7 +243,7 @@ export default function PlannerPage() {
         <Progress
           value={completedCount}
           max={totalCount || 1}
-          className="h-1.5 bg-[#11212D]"
+          className="h-1.5 bg-[#F5F6FA]"
           barClassName="bg-emerald-500"
         />
       </Card>
@@ -262,15 +262,15 @@ export default function PlannerPage() {
             return (
               <div
                 key={cat.id}
-                className="flex items-center justify-between p-3 rounded-xl border border-dashed border-[#253745]/50 bg-[#09131a]/40 hover:border-[#4A5C6A]/60 transition-colors"
+                className="flex items-center justify-between p-3 rounded-xl border border-dashed border-black/[0.06] bg-white hover:border-black/20 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="h-7 w-7 rounded-lg bg-[#11212D] border border-[#253745]/50 flex items-center justify-center text-[#9BA8AB]">
+                  <div className="h-7 w-7 rounded-lg bg-[#F5F6FA] border border-black/[0.06] flex items-center justify-center text-[#71717A]">
                     <Icon className="h-3.5 w-3.5" />
                   </div>
                   <div>
-                    <span className="text-xs font-medium text-[#CCD0CF] block">{cat.label}</span>
-                    <span className="text-[10px] text-[#9BA8AB]">No dishes planned</span>
+                    <span className="text-xs font-medium text-[#111111] block">{cat.label}</span>
+                    <span className="text-[10px] text-[#71717A]">No dishes planned</span>
                   </div>
                 </div>
 
@@ -278,7 +278,7 @@ export default function PlannerPage() {
                   variant="ghost"
                   size="sm"
                   onClick={() => openAddModal(cat.id)}
-                  className="text-xs h-7 px-2.5 text-[#9BA8AB] hover:text-[#CCD0CF]"
+                  className="text-xs h-7 px-2.5 text-[#71717A] hover:text-[#111111]"
                 >
                   <Plus className="h-3 w-3 mr-1" /> Add
                 </Button>
@@ -288,16 +288,16 @@ export default function PlannerPage() {
 
           // Populated Card: Compact & Refined
           return (
-            <Card key={cat.id} className="overflow-hidden bg-[#0f1b24] border border-[#253745]/60">
+            <Card key={cat.id} className="overflow-hidden bg-white border border-black/[0.06]">
               {/* Header */}
-              <div className="py-2.5 px-4 bg-[#09131a] border-b border-[#253745]/40 flex items-center justify-between">
+              <div className="py-2.5 px-4 bg-white border-b border-black/[0.06] flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-7 w-7 rounded-lg bg-[#182C3D] border border-[#253745] flex items-center justify-center text-[#CCD0CF]">
+                  <div className="h-7 w-7 rounded-lg bg-[#F0F2F7] border border-black/[0.06] flex items-center justify-center text-[#111111]">
                     <Icon className="h-3.5 w-3.5" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-[#CCD0CF] block">{cat.label}</span>
-                    <span className="text-[10px] text-[#9BA8AB]">
+                    <span className="text-xs font-semibold text-[#111111] block">{cat.label}</span>
+                    <span className="text-[10px] text-[#71717A]">
                       {catItems.length} {catItems.length === 1 ? "dish" : "dishes"}
                       {totalPortion > 0 ? ` • ${totalPortion}g total` : ""}
                     </span>
@@ -310,7 +310,7 @@ export default function PlannerPage() {
                   </Badge>
                   <button
                     onClick={() => openAddModal(cat.id)}
-                    className="p-1 rounded-md text-[#9BA8AB] hover:text-[#CCD0CF] hover:bg-[#11212D] transition-colors"
+                    className="p-1 rounded-md text-[#71717A] hover:text-[#111111] hover:bg-[#ECEEF4] transition-colors"
                     title={`Add dish to ${cat.label}`}
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -319,11 +319,11 @@ export default function PlannerPage() {
               </div>
 
               {/* Items List */}
-              <div className="divide-y divide-[#253745]/30 p-2">
+              <div className="divide-y divide-black/[0.06] p-2">
                 {catItems.map((item) => (
                   <div
                     key={item.id}
-                    className="group flex items-center justify-between p-2 rounded-lg hover:bg-[#11212D]/40 transition-colors"
+                    className="group flex items-center justify-between p-2 rounded-lg hover:bg-[#ECEEF4] transition-colors"
                   >
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <button
@@ -333,7 +333,7 @@ export default function PlannerPage() {
                           "h-4 w-4 rounded border flex items-center justify-center transition-all duration-150 shrink-0 cursor-pointer",
                           item.isCompleted
                             ? "bg-emerald-500 border-emerald-500 text-[#06141B]"
-                            : "border-[#253745] bg-[#081219] hover:border-[#4A5C6A]"
+                            : "border-black/[0.06] bg-[#F5F6FA] hover:border-black/20"
                         )}
                         aria-label={`Mark ${item.foodName} as ${item.isCompleted ? "incomplete" : "complete"}`}
                       >
@@ -344,13 +344,13 @@ export default function PlannerPage() {
                         <span
                           className={cn(
                             "text-xs font-medium block truncate",
-                            item.isCompleted ? "text-[#9BA8AB] line-through" : "text-[#CCD0CF]"
+                            item.isCompleted ? "text-[#71717A] line-through" : "text-[#111111]"
                           )}
                         >
                           {item.foodName}
                         </span>
                         {(item.portionG || item.plannedTime) && (
-                          <span className="text-[10px] text-[#9BA8AB] flex items-center gap-1.5">
+                          <span className="text-[10px] text-[#71717A] flex items-center gap-1.5">
                             {item.portionG ? `${item.portionG}g` : ""}
                             {item.portionG && item.plannedTime ? "•" : ""}
                             {item.plannedTime ? (
@@ -367,7 +367,7 @@ export default function PlannerPage() {
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
-                      className="p-2 text-[#9BA8AB] hover:text-rose-400 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity ml-2 shrink-0 touch-manipulation"
+                      className="p-2 text-[#71717A] hover:text-rose-600 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity ml-2 shrink-0 touch-manipulation"
                       title="Remove dish"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -388,7 +388,7 @@ export default function PlannerPage() {
       >
         <form onSubmit={handleSaveNewItem} className="space-y-3.5">
           <div>
-            <label className="text-xs font-medium text-[#9BA8AB] block mb-1">
+            <label className="text-xs font-medium text-[#71717A] block mb-1">
               Dish Name *
             </label>
             <Input
@@ -402,7 +402,7 @@ export default function PlannerPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-[#9BA8AB] block mb-1">
+              <label className="text-xs font-medium text-[#71717A] block mb-1">
                 Planned Time (optional)
               </label>
               <Input
@@ -413,7 +413,7 @@ export default function PlannerPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-[#9BA8AB] block mb-1">
+              <label className="text-xs font-medium text-[#71717A] block mb-1">
                 Portion in Grams (optional)
               </label>
               <Input
@@ -426,7 +426,7 @@ export default function PlannerPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#253745]/40">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-black/[0.06]">
             <Button
               type="button"
               variant="outline"

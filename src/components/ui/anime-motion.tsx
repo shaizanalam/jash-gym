@@ -148,10 +148,11 @@ export function AnimeEntrance({
         })
         anim = animate(targets, {
           opacity: [0, 1],
-          translateY: [14, 0],
+          translateY: [16, 0],
+          scale: [0.98, 1],
           ease: "outQuart",
-          duration: 320,
-          delay: stagger(45, { start: delay }),
+          duration: 360,
+          delay: stagger(55, { start: delay }),
           onComplete: () => targets.forEach(clearTarget),
         })
       } else {
@@ -159,8 +160,9 @@ export function AnimeEntrance({
         anim = animate(el, {
           opacity: [0, 1],
           translateY: [16, 0],
-          ease: "outCubic",
-          duration: 320,
+          scale: [0.985, 1],
+          ease: "outQuart",
+          duration: 340,
           delay,
           onComplete: () => clearTarget(el),
         })
@@ -184,4 +186,69 @@ export function AnimeEntrance({
       {children}
     </div>
   )
+}
+
+/**
+ * CountUpNumber
+ * Smoothly animates numeric metrics (calories, macros) from 0 or previous value using Anime.js
+ */
+export function CountUpNumber({
+  value,
+  decimals = 0,
+  duration = 650,
+  className,
+}: {
+  value: number
+  decimals?: number
+  duration?: number
+  className?: string
+}) {
+  const [display, setDisplay] = React.useState(value)
+  const prevRef = React.useRef(0)
+
+  React.useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+    ) {
+      setDisplay(value)
+      prevRef.current = value
+      return
+    }
+
+    const obj = { val: prevRef.current }
+    let anim: ReturnType<typeof animate> | null = null
+    try {
+      anim = animate(obj, {
+        val: value,
+        ease: "outExpo",
+        duration,
+        onUpdate: () => {
+          setDisplay(obj.val)
+        },
+        onComplete: () => {
+          setDisplay(value)
+          prevRef.current = value
+        },
+      })
+    } catch {
+      setDisplay(value)
+      prevRef.current = value
+    }
+
+    return () => {
+      try {
+        anim?.cancel?.()
+      } catch {
+        // Ignore cleanup cancellation errors
+      }
+    }
+  }, [value, duration])
+
+  const formatted =
+    decimals > 0
+      ? display.toFixed(decimals)
+      : Math.round(display).toLocaleString()
+
+  return <span className={className}>{formatted}</span>
 }

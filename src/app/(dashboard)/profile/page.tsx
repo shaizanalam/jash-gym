@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -24,6 +24,7 @@ import {
   RotateCcw,
   Save,
   Settings,
+  Sparkles,
   ChevronDown,
   ChevronUp,
 } from "lucide-react"
@@ -191,11 +192,11 @@ function UnitInput({
   return (
     <div
       className={cn(
-        "flex items-center justify-between rounded-xl border bg-[#0b1620] px-3 transition-colors duration-150",
+        "flex items-center justify-between rounded-xl border bg-[#F5F6FA] px-3 transition-colors duration-150",
         sizeVariant === "hero" ? "h-12" : "h-12 sm:h-11",
         hasError
           ? "border-rose-500/60 focus-within:border-rose-400"
-          : "border-[#253745]/80 focus-within:border-[#647b8c]",
+          : "border-black/[0.06] focus-within:border-[#647b8c]",
         className
       )}
     >
@@ -203,7 +204,7 @@ function UnitInput({
         id={id}
         aria-invalid={hasError || undefined}
         className={cn(
-          "w-full min-w-0 bg-transparent text-[#CCD0CF] placeholder:text-[#9BA8AB]/45 font-mono tabular-nums focus:outline-none",
+          "w-full min-w-0 bg-transparent text-[#111111] placeholder:text-[#71717A] font-mono tabular-nums focus:outline-none",
           sizeVariant === "hero"
             ? "text-xl sm:text-2xl font-semibold tracking-tight text-center"
             : "text-base sm:text-sm font-medium"
@@ -211,7 +212,7 @@ function UnitInput({
         {...props}
       />
       {unit && (
-        <span className="ml-2 shrink-0 text-[11px] font-medium text-[#9BA8AB] select-none">
+        <span className="ml-2 shrink-0 text-[11px] font-medium text-[#71717A] select-none">
           {unit}
         </span>
       )}
@@ -628,13 +629,13 @@ export default function ProfilePage() {
   return (
     <div className="flex-1 px-4 pt-3 pb-6 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-4 sm:space-y-5 w-full">
       {/* Compact Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-2.5 border-b border-[#253745]/50">
+      <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-[#CCD0CF] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
               Nutrition &amp; Profile
             </h1>
-            <p className="text-xs sm:text-sm text-[#9BA8AB] mt-0.5 font-mono tabular-nums">
+            <p className="text-xs sm:text-sm text-[#71717A] mt-0.5 font-mono tabular-nums">
               {Math.round(effectiveCalories).toLocaleString()} kcal ·{" "}
               {Math.round(effectiveProtein)}P / {Math.round(effectiveCarbs)}C /{" "}
               {Math.round(effectiveFat)}F
@@ -645,14 +646,14 @@ export default function ProfilePage() {
           <Link
             href="/settings"
             aria-label="Settings and privacy"
-            className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full bg-[#11212D] text-[#CCD0CF] border border-[#253745] hover:bg-[#182C3D] active:scale-[0.96] transition-all touch-manipulation shrink-0"
+            className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full bg-[#F5F6FA] text-[#111111] border border-black/[0.06] hover:bg-[#ECEEF4] active:scale-[0.96] transition-all touch-manipulation shrink-0"
           >
             <Settings className="h-4 w-4" />
           </Link>
         </div>
 
         {targetsForm.enteredByProfessional && (
-          <span className="self-start sm:self-auto px-2.5 py-1 rounded-full bg-[#182C3D] border border-[#4A5C6A]/50 text-[#CCD0CF] text-[11px] font-medium">
+          <span className="self-start sm:self-auto px-2.5 py-1 rounded-full bg-[#F0F2F7] border border-black/15 text-[#111111] text-[11px] font-medium">
             Clinician plan
           </span>
         )}
@@ -662,7 +663,7 @@ export default function ProfilePage() {
       {savedMessage && (
         <div
           role="status"
-          className="fixed top-[calc(0.75rem+var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] left-4 right-4 sm:static z-30 flex items-center gap-2 px-3.5 py-2.5 text-xs bg-[#0d2621]/95 sm:bg-emerald-500/10 text-emerald-300 rounded-xl border border-emerald-500/35 shadow-lg sm:shadow-none backdrop-blur-md"
+          className="fixed top-[calc(0.75rem+var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] left-4 right-4 sm:static z-30 flex items-center gap-2 px-3.5 py-2.5 text-xs bg-emerald-50 sm:bg-emerald-500/10 text-emerald-700 rounded-xl border border-emerald-500/35 shadow-lg sm:shadow-none backdrop-blur-md"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{savedMessage}</span>
@@ -672,7 +673,7 @@ export default function ProfilePage() {
       {errorMessage && (
         <div
           role="alert"
-          className="fixed top-[calc(0.75rem+var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] left-4 right-4 sm:static z-30 flex items-center gap-2 px-3.5 py-2.5 text-xs bg-[#261116]/95 sm:bg-rose-500/10 text-rose-300 rounded-xl border border-rose-500/35 shadow-lg sm:shadow-none backdrop-blur-md"
+          className="fixed top-[calc(0.75rem+var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] left-4 right-4 sm:static z-30 flex items-center gap-2 px-3.5 py-2.5 text-xs bg-rose-50 sm:bg-rose-500/10 text-rose-600 rounded-xl border border-rose-500/35 shadow-lg sm:shadow-none backdrop-blur-md"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMessage}</span>
@@ -683,7 +684,7 @@ export default function ProfilePage() {
       <div
         role="tablist"
         aria-label="Profile sections"
-        className="lg:hidden grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#0c1721] border border-[#253745]/75"
+        className="lg:hidden grid grid-cols-2 gap-1 p-1 rounded-2xl bg-white shadow-[0_6px_24px_-6px_rgba(17,17,17,0.06)] border border-black/[0.06]"
       >
         <button
           type="button"
@@ -693,8 +694,8 @@ export default function ProfilePage() {
           className={cn(
             "min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
             mobileTab === "targets"
-              ? "bg-[#182C3D] text-[#CCD0CF] border border-[#4A5C6A]/50 shadow-xs"
-              : "text-[#9BA8AB] hover:text-[#CCD0CF]"
+              ? "bg-[#F0F2F7] text-[#111111] border border-black/15 shadow-xs"
+              : "text-[#71717A] hover:text-[#111111]"
           )}
         >
           <span>Daily Targets</span>
@@ -711,8 +712,8 @@ export default function ProfilePage() {
           className={cn(
             "min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
             mobileTab === "profile"
-              ? "bg-[#182C3D] text-[#CCD0CF] border border-[#4A5C6A]/50 shadow-xs"
-              : "text-[#9BA8AB] hover:text-[#CCD0CF]"
+              ? "bg-[#F0F2F7] text-[#111111] border border-black/15 shadow-xs"
+              : "text-[#71717A] hover:text-[#111111]"
           )}
         >
           <span>Body &amp; Diet</span>
@@ -729,16 +730,16 @@ export default function ProfilePage() {
           id="targets"
           aria-labelledby="targets-heading"
           className={cn(
-            "lg:col-span-7 scroll-mt-24 rounded-2xl bg-[#0c1721] border border-[#253745]/75 p-4 sm:p-6 space-y-5",
+            "lg:col-span-7 scroll-mt-24 rounded-2xl bg-white shadow-[0_6px_24px_-6px_rgba(17,17,17,0.06)] border border-black/[0.06] p-4 sm:p-6 space-y-5",
             mobileTab !== "targets" && "hidden lg:block"
           )}
         >
-          <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#253745]/45">
+          <div className="flex items-start justify-between gap-3 pb-3 border-b border-black/[0.06]">
             <div>
-              <h2 id="targets-heading" className="text-base font-semibold text-[#CCD0CF] tracking-tight">
+              <h2 id="targets-heading" className="text-base font-semibold text-[#111111] tracking-tight">
                 Daily Targets
               </h2>
-              <p className="text-xs text-[#9BA8AB] mt-0.5">
+              <p className="text-xs text-[#71717A] mt-0.5">
                 Set your daily calorie &amp; macro goals, or auto-calculate from your body stats.
               </p>
             </div>
@@ -746,7 +747,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={resetTargetsToDefaults}
-                className="inline-flex items-center gap-1.5 text-xs text-[#9BA8AB] hover:text-[#CCD0CF] min-h-[36px] px-2.5 -mr-1.5 rounded-lg hover:bg-[#11212D] transition-colors touch-manipulation cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 text-xs text-[#71717A] hover:text-[#111111] min-h-[36px] px-2.5 -mr-1.5 rounded-lg hover:bg-[#ECEEF4] transition-colors touch-manipulation cursor-pointer shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -758,11 +759,11 @@ export default function ProfilePage() {
             {/* Calorie Budget Stepper */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="target-calories" className="text-xs font-medium text-[#CCD0CF]">
+                <label htmlFor="target-calories" className="text-xs font-medium text-[#111111]">
                   Calorie budget
                 </label>
                 {touchedFields.dailyCalorieRef && targetErrors.dailyCalorieRef && (
-                  <span className="text-[11px] text-rose-400">{targetErrors.dailyCalorieRef}</span>
+                  <span className="text-[11px] text-rose-600">{targetErrors.dailyCalorieRef}</span>
                 )}
               </div>
 
@@ -771,7 +772,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={() => stepCalories(-50)}
                   aria-label="Decrease calorie budget by 50 kcal"
-                  className="h-12 w-12 shrink-0 rounded-xl border border-[#253745]/80 bg-[#0b1620] hover:bg-[#11212D] text-[#CCD0CF] flex items-center justify-center transition-all active:scale-[0.95] touch-manipulation cursor-pointer"
+                  className="h-12 w-12 shrink-0 rounded-xl border border-black/[0.06] bg-[#F5F6FA] hover:bg-[#ECEEF4] text-[#111111] flex items-center justify-center transition-all active:scale-[0.95] touch-manipulation cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -800,7 +801,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={() => stepCalories(50)}
                   aria-label="Increase calorie budget by 50 kcal"
-                  className="h-12 w-12 shrink-0 rounded-xl border border-[#253745]/80 bg-[#0b1620] hover:bg-[#11212D] text-[#CCD0CF] flex items-center justify-center transition-all active:scale-[0.95] touch-manipulation cursor-pointer"
+                  className="h-12 w-12 shrink-0 rounded-xl border border-black/[0.06] bg-[#F5F6FA] hover:bg-[#ECEEF4] text-[#111111] flex items-center justify-center transition-all active:scale-[0.95] touch-manipulation cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -813,12 +814,12 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="target-protein"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CCD0CF]"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111]"
                   >
                     <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
                     Protein
                   </label>
-                  <span className="text-[11px] font-mono tabular-nums text-[#9BA8AB]">
+                  <span className="text-[11px] font-mono tabular-nums text-[#71717A]">
                     {macroBreakdown.proteinPct}%
                   </span>
                 </div>
@@ -840,7 +841,7 @@ export default function ProfilePage() {
                   placeholder={String(DEFAULT_NUTRITION_TARGETS.protein)}
                 />
                 {touchedFields.dailyProteinRef && targetErrors.dailyProteinRef && (
-                  <p className="text-[11px] text-rose-400 mt-1">{targetErrors.dailyProteinRef}</p>
+                  <p className="text-[11px] text-rose-600 mt-1">{targetErrors.dailyProteinRef}</p>
                 )}
               </div>
 
@@ -848,12 +849,12 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="target-carbs"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CCD0CF]"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111]"
                   >
                     <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
                     Carbs
                   </label>
-                  <span className="text-[11px] font-mono tabular-nums text-[#9BA8AB]">
+                  <span className="text-[11px] font-mono tabular-nums text-[#71717A]">
                     {macroBreakdown.carbsPct}%
                   </span>
                 </div>
@@ -875,7 +876,7 @@ export default function ProfilePage() {
                   placeholder={String(DEFAULT_NUTRITION_TARGETS.carbs)}
                 />
                 {touchedFields.dailyCarbsRef && targetErrors.dailyCarbsRef && (
-                  <p className="text-[11px] text-rose-400 mt-1">{targetErrors.dailyCarbsRef}</p>
+                  <p className="text-[11px] text-rose-600 mt-1">{targetErrors.dailyCarbsRef}</p>
                 )}
               </div>
 
@@ -883,12 +884,12 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="target-fat"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CCD0CF]"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111]"
                   >
                     <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
                     Fat
                   </label>
-                  <span className="text-[11px] font-mono tabular-nums text-[#9BA8AB]">
+                  <span className="text-[11px] font-mono tabular-nums text-[#71717A]">
                     {macroBreakdown.fatPct}%
                   </span>
                 </div>
@@ -910,7 +911,7 @@ export default function ProfilePage() {
                   placeholder={String(DEFAULT_NUTRITION_TARGETS.fat)}
                 />
                 {touchedFields.dailyFatRef && targetErrors.dailyFatRef && (
-                  <p className="text-[11px] text-rose-400 mt-1">{targetErrors.dailyFatRef}</p>
+                  <p className="text-[11px] text-rose-600 mt-1">{targetErrors.dailyFatRef}</p>
                 )}
               </div>
 
@@ -918,12 +919,12 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="target-fibre"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CCD0CF]"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111]"
                   >
                     <span className="h-2 w-2 rounded-full bg-[#94d2bd]" aria-hidden="true" />
                     Fibre
                   </label>
-                  <span className="text-[11px] text-[#9BA8AB]">min</span>
+                  <span className="text-[11px] text-[#71717A]">min</span>
                 </div>
                 <UnitInput
                   id="target-fibre"
@@ -943,24 +944,24 @@ export default function ProfilePage() {
                   placeholder={String(DEFAULT_NUTRITION_TARGETS.fibre)}
                 />
                 {touchedFields.dailyFibreRef && targetErrors.dailyFibreRef && (
-                  <p className="text-[11px] text-rose-400 mt-1">{targetErrors.dailyFibreRef}</p>
+                  <p className="text-[11px] text-rose-600 mt-1">{targetErrors.dailyFibreRef}</p>
                 )}
               </div>
             </div>
 
             {/* Energy Balance Bar */}
-            <div className="rounded-xl bg-[#08121a] border border-[#253745]/60 p-3.5 space-y-2.5">
+            <div className="rounded-xl bg-[#F5F6FA] border border-black/[0.06] p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#9BA8AB]">From macros</span>
-                  <span className="font-mono font-semibold tabular-nums text-[#CCD0CF]">
+                  <span className="text-[#71717A]">From macros</span>
+                  <span className="font-mono font-semibold tabular-nums text-[#111111]">
                     {macroBreakdown.totalMacroCal.toLocaleString()} kcal
                   </span>
                   {Math.abs(calorieMacroDiff) > 50 && (
                     <span
                       className={cn(
                         "text-[11px] font-mono tabular-nums",
-                        Math.abs(calorieMacroDiff) > 150 ? "text-amber-400" : "text-[#9BA8AB]"
+                        Math.abs(calorieMacroDiff) > 150 ? "text-[#FF6B2C]" : "text-[#71717A]"
                       )}
                     >
                       ({calorieMacroDiff > 0 ? `+${calorieMacroDiff}` : calorieMacroDiff})
@@ -968,12 +969,12 @@ export default function ProfilePage() {
                   )}
                 </div>
 
-                <span className="font-mono tabular-nums text-[11px] text-[#9BA8AB]">
+                <span className="font-mono tabular-nums text-[11px] text-[#71717A]">
                   {macroBreakdown.proteinPct}P · {macroBreakdown.carbsPct}C · {macroBreakdown.fatPct}F
                 </span>
               </div>
 
-              <div className="h-2 w-full rounded-full overflow-hidden flex bg-[#11212D]">
+              <div className="h-2 w-full rounded-full overflow-hidden flex bg-[#F5F6FA]">
                 <div
                   className="bg-emerald-500 transition-all duration-300"
                   style={{ width: `${macroBreakdown.proteinPct}%` }}
@@ -992,17 +993,17 @@ export default function ProfilePage() {
             {/* Split Presets + Estimator Action */}
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#9BA8AB]">
+                <span className="text-xs font-medium text-[#71717A]">
                   Split {Math.round(effectiveCalories).toLocaleString()} kcal
                 </span>
                 {bodyEstimate ? (
                   <button
                     type="button"
                     onClick={applyEstimatedTargets}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CCD0CF] hover:text-white min-h-[38px] px-3 rounded-xl bg-[#11212D] hover:bg-[#182C3D] border border-[#253745]/75 transition-all active:scale-[0.98] touch-manipulation cursor-pointer"
+                    className="group relative inline-flex items-center gap-2 text-xs font-semibold text-white min-h-[42px] px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-[0_0_20px_rgba(16,185,129,0.25)] hover:shadow-[0_0_28px_rgba(16,185,129,0.4)] border border-emerald-400/30 transition-all duration-200 active:scale-[0.97] touch-manipulation cursor-pointer"
                   >
-                    <Calculator className="h-3.5 w-3.5 text-[#9BA8AB]" />
-                    <span>Apply est. {bodyEstimate.calories.toLocaleString()} kcal</span>
+                    <Sparkles className="h-4 w-4 text-emerald-200 group-hover:text-white transition-colors" />
+                    <span>Plan your diet · {bodyEstimate.calories.toLocaleString()} kcal</span>
                   </button>
                 ) : (
                   <button
@@ -1011,10 +1012,10 @@ export default function ProfilePage() {
                       setMobileTab("profile")
                       setEstimateNotice("Add Age, Weight, and Height in Body & Diet to estimate TDEE.")
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9BA8AB] hover:text-[#CCD0CF] min-h-[38px] px-3 rounded-xl bg-[#11212D]/70 border border-[#253745]/60 transition-all active:scale-[0.98] touch-manipulation cursor-pointer"
+                    className="group relative inline-flex items-center gap-2 text-xs font-semibold text-white min-h-[42px] px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-[0_0_20px_rgba(16,185,129,0.25)] hover:shadow-[0_0_28px_rgba(16,185,129,0.4)] border border-emerald-400/30 transition-all duration-200 active:scale-[0.97] touch-manipulation cursor-pointer"
                   >
-                    <Calculator className="h-3.5 w-3.5" />
-                    <span>Estimate from stats</span>
+                    <Sparkles className="h-4 w-4 text-emerald-200 group-hover:text-white transition-colors" />
+                    <span>Plan your diet</span>
                     <ArrowRight className="h-3 w-3 lg:hidden" />
                   </button>
                 )}
@@ -1031,14 +1032,14 @@ export default function ProfilePage() {
                       className={cn(
                         "flex flex-col items-start justify-center px-3 py-2.5 min-h-[52px] rounded-xl border text-left transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
                         isActive
-                          ? "bg-[#182C3D] border-[#647b8c] text-[#CCD0CF]"
-                          : "bg-[#0e1922] border-[#253745]/60 text-[#9BA8AB] hover:text-[#CCD0CF] hover:border-[#4A5C6A]"
+                          ? "bg-[#F0F2F7] border-[#647b8c] text-[#111111]"
+                          : "bg-[#F5F6FA] border-black/[0.06] text-[#71717A] hover:text-[#111111] hover:border-black/20"
                       )}
                     >
-                      <span className="text-xs font-semibold text-[#CCD0CF] truncate w-full">
+                      <span className="text-xs font-semibold text-[#111111] truncate w-full">
                         {preset.label}
                       </span>
-                      <span className="text-[11px] font-mono tabular-nums text-[#9BA8AB]">
+                      <span className="text-[11px] font-mono tabular-nums text-[#71717A]">
                         {preset.ratioLabel}
                       </span>
                     </button>
@@ -1047,65 +1048,13 @@ export default function ProfilePage() {
               </div>
 
               {estimateNotice && (
-                <p className="text-xs text-[#CCD0CF] bg-[#11212D]/70 border border-[#253745]/70 rounded-xl px-3 py-2">
+                <p className="text-xs text-[#111111] bg-[#F5F6FA] border border-black/[0.06] rounded-xl px-3 py-2">
                   {estimateNotice}
                 </p>
               )}
             </div>
 
-            {/* Optional Notes & Clinician Reference */}
-            <div className="pt-2 border-t border-[#253745]/45 space-y-3">
-              <button
-                type="button"
-                onClick={() => setShowClinicalNotes((prev) => !prev)}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#08121a] border border-[#253745]/60 text-xs font-medium text-[#9BA8AB] hover:text-[#CCD0CF] transition-colors cursor-pointer"
-              >
-                <span>Optional plan notes &amp; clinician tag</span>
-                {showClinicalNotes ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-              </button>
 
-              {showClinicalNotes && (
-                <div className="space-y-3">
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="target-notes" className="text-xs font-medium text-[#CCD0CF]">
-                        Plan notes
-                      </label>
-                      <span className="text-[11px] text-[#9BA8AB]">Optional</span>
-                    </div>
-                    <Textarea
-                      id="target-notes"
-                      name="sourceNotes"
-                      value={targetsForm.sourceNotes}
-                      onChange={(e) =>
-                        setTargetsForm((prev) => ({ ...prev, sourceNotes: e.target.value }))
-                      }
-                      placeholder="Cut phase, coach name, or nutritionist plan"
-                      className="min-h-[64px] text-base sm:text-sm bg-[#0b1620] border-[#253745]/80"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 px-3.5 py-3 min-h-[56px] rounded-xl bg-[#08121a] border border-[#253745]/55">
-                    <label htmlFor="target-professional" className="cursor-pointer pr-2">
-                      <span className="text-xs font-medium text-[#CCD0CF] block">
-                        Dietitian or clinician plan
-                      </span>
-                      <span className="text-[11px] text-[#9BA8AB]">
-                        Mark targets prescribed by a healthcare professional
-                      </span>
-                    </label>
-                    <Switch
-                      id="target-professional"
-                      checked={targetsForm.enteredByProfessional}
-                      onCheckedChange={(checked) =>
-                        setTargetsForm((prev) => ({ ...prev, enteredByProfessional: checked }))
-                      }
-                      aria-label="Dietitian or clinician plan"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
 
             <Button
               type="submit"
@@ -1132,21 +1081,21 @@ export default function ProfilePage() {
         <section
           aria-labelledby="profile-heading"
           className={cn(
-            "lg:col-span-5 rounded-2xl bg-[#0c1721] border border-[#253745]/75 p-4 sm:p-6 space-y-5",
+            "lg:col-span-5 rounded-2xl bg-white shadow-[0_6px_24px_-6px_rgba(17,17,17,0.06)] border border-black/[0.06] p-4 sm:p-6 space-y-5",
             mobileTab !== "profile" && "hidden lg:block"
           )}
         >
-          <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#253745]/45">
+          <div className="flex items-start justify-between gap-3 pb-3 border-b border-black/[0.06]">
             <div>
-              <h2 id="profile-heading" className="text-base font-semibold text-[#CCD0CF] tracking-tight">
+              <h2 id="profile-heading" className="text-base font-semibold text-[#111111] tracking-tight">
                 Body &amp; Diet
               </h2>
-              <p className="text-xs text-[#9BA8AB] mt-0.5">
+              <p className="text-xs text-[#71717A] mt-0.5">
                 Stats calculate maintenance calories and tailor meals.
               </p>
             </div>
             {bmi !== null && (
-              <span className="text-[11px] font-mono tabular-nums text-[#CCD0CF] bg-[#11212D] border border-[#253745]/70 px-2.5 py-1 rounded-lg shrink-0">
+              <span className="text-[11px] font-mono tabular-nums text-[#111111] bg-[#F5F6FA] border border-black/[0.06] px-2.5 py-1 rounded-lg shrink-0">
                 BMI {bmi}
               </span>
             )}
@@ -1155,7 +1104,7 @@ export default function ProfilePage() {
           <form onSubmit={saveProfile} noValidate className="space-y-4">
             {/* Name */}
             <div>
-              <label htmlFor="profile-name" className="text-xs font-medium text-[#CCD0CF] block mb-1.5">
+              <label htmlFor="profile-name" className="text-xs font-medium text-[#111111] block mb-1.5">
                 Display name
               </label>
               <Input
@@ -1167,14 +1116,14 @@ export default function ProfilePage() {
                   setProfileForm((prev) => ({ ...prev, name: e.target.value }))
                 }
                 placeholder="Your name"
-                className="h-12 sm:h-11 text-base sm:text-sm bg-[#0b1620] border-[#253745]/80"
+                className="h-12 sm:h-11 text-base sm:text-sm bg-[#F5F6FA] border-black/[0.06]"
               />
             </div>
 
             {/* Numeric Body Stats (2x2 clean grid on mobile, 3 cols on tablet+) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <div>
-                <label htmlFor="profile-weight" className="text-xs font-medium text-[#CCD0CF] block mb-1.5">
+                <label htmlFor="profile-weight" className="text-xs font-medium text-[#111111] block mb-1.5">
                   Weight
                 </label>
                 <UnitInput
@@ -1197,7 +1146,7 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label htmlFor="profile-height" className="text-xs font-medium text-[#CCD0CF] block mb-1.5">
+                <label htmlFor="profile-height" className="text-xs font-medium text-[#111111] block mb-1.5">
                   Height
                 </label>
                 <UnitInput
@@ -1220,7 +1169,7 @@ export default function ProfilePage() {
               </div>
 
               <div className="col-span-2 sm:col-span-1">
-                <label htmlFor="profile-age" className="text-xs font-medium text-[#CCD0CF] block mb-1.5">
+                <label htmlFor="profile-age" className="text-xs font-medium text-[#111111] block mb-1.5">
                   Age
                 </label>
                 <UnitInput
@@ -1245,7 +1194,7 @@ export default function ProfilePage() {
             {(touchedFields.age && profileErrors.age) ||
             (touchedFields.weightKg && profileErrors.weightKg) ||
             (touchedFields.heightCm && profileErrors.heightCm) ? (
-              <p className="text-[11px] text-rose-400">
+              <p className="text-[11px] text-rose-600">
                 {[
                   touchedFields.weightKg && profileErrors.weightKg
                     ? `Weight: ${profileErrors.weightKg}`
@@ -1262,7 +1211,7 @@ export default function ProfilePage() {
 
             {/* Sex Segmented Control */}
             <div>
-              <span className="text-xs font-medium text-[#CCD0CF] block mb-1.5">Sex</span>
+              <span className="text-xs font-medium text-[#111111] block mb-1.5">Sex</span>
               <div role="radiogroup" aria-label="Sex" className="grid grid-cols-3 gap-2">
                 {GENDERS.map((g) => {
                   const selected = profileForm.gender === g.id
@@ -1282,8 +1231,8 @@ export default function ProfilePage() {
                       className={cn(
                         "min-h-[44px] px-2.5 rounded-xl border text-xs font-medium transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
                         selected
-                          ? "bg-[#182C3D] border-[#647b8c] text-[#CCD0CF] font-semibold"
-                          : "bg-[#0e1922] border-[#253745]/60 text-[#9BA8AB] hover:text-[#CCD0CF] hover:border-[#4A5C6A]"
+                          ? "bg-[#F0F2F7] border-[#647b8c] text-[#111111] font-semibold"
+                          : "bg-[#F5F6FA] border-black/[0.06] text-[#71717A] hover:text-[#111111] hover:border-black/20"
                       )}
                     >
                       {label}
@@ -1295,7 +1244,7 @@ export default function ProfilePage() {
 
             {/* Goal Segmented Cards */}
             <div>
-              <span className="text-xs font-medium text-[#CCD0CF] block mb-1.5">Goal</span>
+              <span className="text-xs font-medium text-[#111111] block mb-1.5">Goal</span>
               <div role="radiogroup" aria-label="Goal" className="grid grid-cols-2 gap-2">
                 {GOAL_OPTIONS.map((opt) => {
                   const selected = profileForm.goal === opt.id
@@ -1309,19 +1258,19 @@ export default function ProfilePage() {
                       className={cn(
                         "flex flex-col items-start justify-center min-h-[52px] px-3 py-2 rounded-xl border text-left transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
                         selected
-                          ? "bg-[#182C3D] border-[#647b8c]"
-                          : "bg-[#0e1922] border-[#253745]/60 hover:border-[#4A5C6A]"
+                          ? "bg-[#F0F2F7] border-[#647b8c]"
+                          : "bg-[#F5F6FA] border-black/[0.06] hover:border-black/20"
                       )}
                     >
                       <span
                         className={cn(
                           "text-xs font-medium",
-                          selected ? "text-[#CCD0CF] font-semibold" : "text-[#CCD0CF]/90"
+                          selected ? "text-[#111111] font-semibold" : "text-[#111111]/90"
                         )}
                       >
                         {opt.label}
                       </span>
-                      <span className="text-[11px] font-mono text-[#9BA8AB]">{opt.delta}</span>
+                      <span className="text-[11px] font-mono text-[#71717A]">{opt.delta}</span>
                     </button>
                   )
                 })}
@@ -1331,9 +1280,9 @@ export default function ProfilePage() {
             {/* Activity Level Cards */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-medium text-[#CCD0CF]">Activity level</span>
+                <span className="text-xs font-medium text-[#111111]">Activity level</span>
                 {bodyEstimate && (
-                  <span className="text-[11px] font-mono tabular-nums text-[#9BA8AB]">
+                  <span className="text-[11px] font-mono tabular-nums text-[#71717A]">
                     TDEE ~{bodyEstimate.tdee.toLocaleString()} kcal
                   </span>
                 )}
@@ -1353,19 +1302,19 @@ export default function ProfilePage() {
                       className={cn(
                         "flex flex-col items-start justify-center min-h-[52px] px-3 py-2 rounded-xl border text-left transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
                         selected
-                          ? "bg-[#182C3D] border-[#647b8c]"
-                          : "bg-[#0e1922] border-[#253745]/60 hover:border-[#4A5C6A]"
+                          ? "bg-[#F0F2F7] border-[#647b8c]"
+                          : "bg-[#F5F6FA] border-black/[0.06] hover:border-black/20"
                       )}
                     >
                       <span
                         className={cn(
                           "text-xs font-medium",
-                          selected ? "text-[#CCD0CF] font-semibold" : "text-[#CCD0CF]/90"
+                          selected ? "text-[#111111] font-semibold" : "text-[#111111]/90"
                         )}
                       >
                         {opt.label}
                       </span>
-                      <span className="text-[11px] text-[#9BA8AB]">{opt.detail}</span>
+                      <span className="text-[11px] text-[#71717A]">{opt.detail}</span>
                     </button>
                   )
                 })}
@@ -1380,21 +1329,21 @@ export default function ProfilePage() {
                   applyEstimatedTargets()
                   setMobileTab("targets")
                 }}
-                className="lg:hidden w-full flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#0e1b26] border border-[#253745]/75 text-xs text-[#CCD0CF] active:scale-[0.99] touch-manipulation cursor-pointer"
+                className="lg:hidden w-full flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F5F6FA] border border-black/[0.06] text-xs text-[#111111] active:scale-[0.99] touch-manipulation cursor-pointer"
               >
                 <span className="flex items-center gap-2">
-                  <Calculator className="h-3.5 w-3.5 text-[#9BA8AB]" />
+                  <Calculator className="h-3.5 w-3.5 text-[#71717A]" />
                   <span>
                     Apply <strong className="font-mono">{bodyEstimate.calories.toLocaleString()} kcal</strong> target
                   </span>
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#9BA8AB]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#71717A]" />
               </button>
             )}
 
             {/* Dietary Preference Chips */}
             <div>
-              <span className="text-xs font-medium text-[#CCD0CF] block mb-1.5">
+              <span className="text-xs font-medium text-[#111111] block mb-1.5">
                 Dietary preference
               </span>
               <div
@@ -1416,8 +1365,8 @@ export default function ProfilePage() {
                       className={cn(
                         "min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-medium transition-all duration-150 active:scale-[0.98] touch-manipulation cursor-pointer",
                         selected
-                          ? "bg-[#182C3D] border-[#647b8c] text-[#CCD0CF] font-semibold"
-                          : "bg-[#0e1922] border-[#253745]/60 text-[#9BA8AB] hover:text-[#CCD0CF] hover:border-[#4A5C6A]"
+                          ? "bg-[#F0F2F7] border-[#647b8c] text-[#111111] font-semibold"
+                          : "bg-[#F5F6FA] border-black/[0.06] text-[#71717A] hover:text-[#111111] hover:border-black/20"
                       )}
                     >
                       {d.label}
@@ -1432,7 +1381,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setShowDietaryNotes((prev) => !prev)}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#08121a] border border-[#253745]/60 text-xs font-medium text-[#9BA8AB] hover:text-[#CCD0CF] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#F5F6FA] border border-black/[0.06] text-xs font-medium text-[#71717A] hover:text-[#111111] transition-colors cursor-pointer"
               >
                 <span>Optional allergies &amp; restrictions</span>
                 {showDietaryNotes ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -1443,7 +1392,7 @@ export default function ProfilePage() {
                   <div>
                     <label
                       htmlFor="profile-allergies"
-                      className="text-xs font-medium text-[#CCD0CF] block mb-1.5"
+                      className="text-xs font-medium text-[#111111] block mb-1.5"
                     >
                       Allergies
                     </label>
@@ -1455,14 +1404,14 @@ export default function ProfilePage() {
                         setProfileForm((prev) => ({ ...prev, allergies: e.target.value }))
                       }
                       placeholder="Peanuts, dairy, gluten"
-                      className="h-12 sm:h-11 bg-[#0b1620] border-[#253745]/80 text-base sm:text-sm"
+                      className="h-12 sm:h-11 bg-[#F5F6FA] border-black/[0.06] text-base sm:text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="profile-restrictions"
-                      className="text-xs font-medium text-[#CCD0CF] block mb-1.5"
+                      className="text-xs font-medium text-[#111111] block mb-1.5"
                     >
                       Restrictions
                     </label>
@@ -1474,7 +1423,7 @@ export default function ProfilePage() {
                         setProfileForm((prev) => ({ ...prev, restrictions: e.target.value }))
                       }
                       placeholder="Low sodium, no sugar"
-                      className="h-12 sm:h-11 bg-[#0b1620] border-[#253745]/80 text-base sm:text-sm"
+                      className="h-12 sm:h-11 bg-[#F5F6FA] border-black/[0.06] text-base sm:text-sm"
                     />
                   </div>
                 </div>
@@ -1505,8 +1454,8 @@ export default function ProfilePage() {
 
       {/* Inline Save-All action when edits span both tabs/panels */}
       {targetsDirty && profileDirty && (
-        <div className="p-3.5 rounded-2xl bg-[#11212D] border border-[#4A5C6A]/60 flex items-center justify-between gap-3">
-          <span className="text-xs text-[#CCD0CF] font-medium pl-1">
+        <div className="p-3.5 rounded-2xl bg-[#F5F6FA] border border-black/15 flex items-center justify-between gap-3">
+          <span className="text-xs text-[#111111] font-medium pl-1">
             Pending edits in Targets &amp; Body
           </span>
           <Button
